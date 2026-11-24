@@ -3947,8 +3947,8 @@
 			"type": "manual-production",
 			"level": "E5",
 			"source": "production",
-			"artifact": "per-deploy sha1 comparison (last 62db69e)",
-			"test_or_proof": "per-deploy sha1 comparison (last 62db69e)",
+			"artifact": "per-deploy sha1 comparison (last 39be5fd)",
+			"test_or_proof": "per-deploy sha1 comparison (last 39be5fd)",
 			"property_proven": "deployed = commit",
 			"property_not_proven": "not re-verifiable 2026-10-16 after rollout (CLI token invalid)",
 			"coverage": "PARTIAL",
@@ -7400,9 +7400,9 @@
 			"artifact": "test/vercel-cli-local.test.mjs",
 			"test_or_proof": "test/vercel-cli-local.test.mjs",
 			"property_proven": "with the real installed Vercel CLI, locally and without deployment or network (all API calls to a local fake API that refuses every deployment; every other request through a local refusing proxy, recorded and asserted empty; telemetry and update check off; fake token, isolated global config): (1) `vercel deploy` computes the upload set of a seeded project with the repository .vercelignore and excludes .env, .env.production, .env.preview, .env.development, .env.local and api/.env while keeping .env.example; the control without the file would upload .env and .env.production; (2) `vercel build` runs the installCommand of the repository vercel.json, which aborts on a lockfile that does not match package.json and leaves it unchanged; the control with a matching lockfile builds.",
-			"property_not_proven": "the hosted Vercel build/upload infrastructure itself (it is not observable locally; the CLI computes the upload set and the build runs the same CLI build logic); Vercel's second function-level install (covered by the .npmrc, 51c0cd4); CLI versions other than the installed one (recorded in the report capabilities)",
+			"property_not_proven": "the hosted Vercel build/upload infrastructure itself (it is not observable locally; the CLI computes the upload set and the build runs the same CLI build logic); Vercel's second function-level install (covered by the .npmrc, 6d38491); CLI versions other than the installed one (recorded in the report capabilities)",
 			"coverage": "PARTIAL",
-			"reason_for_partial": "CR-VERIFY-003[P1]: historical fixes cad24d4 (.vercelignore) and b647281 (installCommand npm ci) with the real Vercel CLI",
+			"reason_for_partial": "CR-VERIFY-003[P1]: historical fixes 52ceff0 (.vercelignore) and 0095c1e (installCommand npm ci) with the real Vercel CLI",
 			"covers": [
 				{
 					"control": "CR-VERIFY-003",
@@ -7411,7 +7411,7 @@
 					],
 					"scope": "PARTIAL",
 					"result": "SUPPORTS",
-					"note": "historical fixes cad24d4 (.vercelignore) and b647281 (installCommand npm ci) with the real Vercel CLI"
+					"note": "historical fixes 52ceff0 (.vercelignore) and 0095c1e (installCommand npm ci) with the real Vercel CLI"
 				}
 			],
 			"reproducible": true,
@@ -7451,7 +7451,7 @@
 			"property_proven": "real npm 11.17.0 `npm run check:ci` (network evidence, capability npm_network = CRSF_NETWORK_EVIDENCE=1): npm refreshes the Sigstore TUF metadata online from tuf-repo-cdn.sigstore.dev and takes the registry keys from the TUF target registry.npmjs.org/keys.json; pacote verifies every dist.signatures entry against \"<name>@<version>:<dist.integrity>\". Positive: fresh disposable cache against the real registry passes. Known-bad: in a disposable copy of that cache only dist.integrity of one direct dependency (@vercel/analytics) is changed (real signature kept), read with prefer-offline while TUF still refreshes online: check:ci fails with \"1 package has an invalid registry signature\" for exactly that package. Network boundary (preload in every node process): only tuf-repo-cdn.sigstore.dev and registry.npmjs.org, asserted; no credentials (empty user and global npmrc), nothing published or written to the registry. Not proven: a compromise of the registry signing key itself; attestation (provenance) verification is reported but not part of the invariant; without CRSF_NETWORK_EVIDENCE=1 the evidence is NOT_RUN.",
 			"property_not_proven": "a compromise of the registry signing key itself; provenance attestations (reported, not asserted); runs only with CRSF_NETWORK_EVIDENCE=1 (read-only access to tuf-repo-cdn.sigstore.dev and registry.npmjs.org)",
 			"coverage": "PARTIAL",
-			"reason_for_partial": "CR-VERIFY-003[P1]: historical fix b706956 (npm registry signatures in check:ci) with the real npm verifier, real Sigstore TUF trust root and the real registry",
+			"reason_for_partial": "CR-VERIFY-003[P1]: historical fix bf5aa64 (npm registry signatures in check:ci) with the real npm verifier, real Sigstore TUF trust root and the real registry",
 			"covers": [
 				{
 					"control": "CR-VERIFY-003",
@@ -7460,7 +7460,7 @@
 					],
 					"scope": "PARTIAL",
 					"result": "SUPPORTS",
-					"note": "historical fix b706956 (npm registry signatures in check:ci) with the real npm verifier, real Sigstore TUF trust root and the real registry"
+					"note": "historical fix bf5aa64 (npm registry signatures in check:ci) with the real npm verifier, real Sigstore TUF trust root and the real registry"
 				}
 			],
 			"reproducible": true,

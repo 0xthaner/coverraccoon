@@ -353,7 +353,7 @@ test('R35b eine Session gilt nur fuer die signierte Wallet', () => {
 
 test('R36 die atomare Challenge-Verbrauchslogik ist unveraendert', () => {
 	const code = source('../src/db.mjs');
-	// EOA-Meta-Audit H2: der Ausschnitt endet am Ende DIESER Funktion. Bis aa78b6c lief
+	// EOA-Meta-Audit H2: der Ausschnitt endet am Ende DIESER Funktion. Bis efe523c lief
 	// er bis checkRateLimit und schloss isDashboardChallengeOpen mit denselben Filtern
 	// ein - das Entfernen eines Filters aus dem Verbrauch blieb dann unsichtbar.
 	// Weiterhin nur ein Quelltext-Waechter; das Verhalten prueft consume-challenge-request.

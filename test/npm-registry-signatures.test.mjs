@@ -1,5 +1,5 @@
 /**
- * CRSF Phase 2S, CR-VERIFY-003 - historische Korrektur b706956
+ * CRSF Phase 2S, CR-VERIFY-003 - historische Korrektur bf5aa64
  * ("Registry-Signaturen pruefen": `npm audit signatures` in der check-Kette).
  *
  * Invariante: check:ci prueft die npm-Registry-Signaturen der installierten
@@ -66,7 +66,7 @@ function checkCi(work, cache, { preferOffline }) {
 
 const deniedOrUnexpected = (hosts) => hosts.filter((h) => !h.startsWith('ALLOW ') || !ALLOWED_HOSTS.includes(h.slice(6).replace(/:\d+$/, '')));
 
-test('NPM-SIGNATURES b706956 check:ci verifies registry signatures with the real npm and fails on a tampered package', { skip, timeout: 900_000 }, async () => {
+test('NPM-SIGNATURES bf5aa64 check:ci verifies registry signatures with the real npm and fails on a tampered package', { skip, timeout: 900_000 }, async () => {
 	const work = mkdtempSync(path.join(tmpdir(), 'crsf-npmsig-'));
 	try {
 		const cache = path.join(work, 'cache');

@@ -1,7 +1,7 @@
 /**
  * CRSF-Mutationskatalog: jeder Anker trifft genau einmal (22.10.2026).
  *
- * Anlass: Uniswap (070693b) brachte im Quote-Handler eine zweite, wortgleiche
+ * Anlass: Uniswap (9537aa6) brachte im Quote-Handler eine zweite, wortgleiche
  * Zeile fuer das globale Quote-Budget. Der Anker von
  * MUT-CR-QUOTE-008-P1-QTGLOBALRATE (Aave-Pfad) traf damit zweimal, der Fall
  * wurde INVALID und das Framework ungueltig - sichtbar erst im teuren

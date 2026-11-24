@@ -12,7 +12,7 @@
  *   - <object> -> blockiert (object-src 'none'); <base href> -> blockiert
  *     (base-uri 'none'); fremdes Skript -> blockiert (script-src 'self');
  *   - fetch zu einer fremden https-Herkunft -> blockiert (connect-src nennt die
- *     WalletConnect-Gegenstellen einzeln, kein pauschales https:; d18c95b, CRSF 2Q).
+ *     WalletConnect-Gegenstellen einzeln, kein pauschales https:; 2c65dee, CRSF 2Q).
  * Gegenprobe ohne CSP: dieselbe Probe darf dort alles ausfuehren - sonst waere
  * die Probe selbst taub, und ein Bestehen bewiese nichts.
  *

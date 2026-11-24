@@ -56,11 +56,11 @@ export const ALLOWED_SKIPS = new Map([
 	['test/purchase-execution-session-db-concurrency.test.mjs :: PURCHASE-SESSION-DB-CONC', (env) => !env.M1_DB_TEST_PG_URL],
 	['test/purchase-execution-attempt-db.test.mjs :: PURCHASE-ATTEMPT-DB', (env) => !env.M1_DB_TEST_PG_URL],
 	['test/purchase-execution-attempt-db-concurrency.test.mjs :: PURCHASE-ATTEMPT-DB-CONC', (env) => !env.M1_DB_TEST_PG_URL],
-	// CRSF Phase 2R: historische Korrekturen cad24d4 und b647281 mit der echten Vercel-CLI.
-	['test/vercel-cli-local.test.mjs :: VERCEL-CLI cad24d4 the real CLI upload set excludes .env and .env.* (except .env.example)', vercelCliMissing],
-	['test/vercel-cli-local.test.mjs :: VERCEL-CLI b647281 vercel build runs the installCommand of vercel.json and it refuses a lockfile that does not match', vercelCliMissing],
-	// CRSF Phase 2S: historische Korrektur b706956 gegen die echte Registry und Sigstore-TUF - nur mit ausdruecklicher Netz-Freigabe.
-	['test/npm-registry-signatures.test.mjs :: NPM-SIGNATURES b706956 check:ci verifies registry signatures with the real npm and fails on a tampered package', (env) => env.CRSF_NETWORK_EVIDENCE !== '1']
+	// CRSF Phase 2R: historische Korrekturen 52ceff0 und 0095c1e mit der echten Vercel-CLI.
+	['test/vercel-cli-local.test.mjs :: VERCEL-CLI 52ceff0 the real CLI upload set excludes .env and .env.* (except .env.example)', vercelCliMissing],
+	['test/vercel-cli-local.test.mjs :: VERCEL-CLI 0095c1e vercel build runs the installCommand of vercel.json and it refuses a lockfile that does not match', vercelCliMissing],
+	// CRSF Phase 2S: historische Korrektur bf5aa64 gegen die echte Registry und Sigstore-TUF - nur mit ausdruecklicher Netz-Freigabe.
+	['test/npm-registry-signatures.test.mjs :: NPM-SIGNATURES bf5aa64 check:ci verifies registry signatures with the real npm and fails on a tampered package', (env) => env.CRSF_NETWORK_EVIDENCE !== '1']
 ]);
 
 /** Ist der Skip `id` ("<datei> :: <name>") unter der Umgebung `env` erlaubt? */

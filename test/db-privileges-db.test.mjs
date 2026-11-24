@@ -134,7 +134,7 @@ test('DBPRIV-DB', { skip, timeout: 300_000 }, async (t) => {
 		}
 	});
 
-	// CRSF 2Q, historische Korrektur AGENT-SEC-A7 / 638f10a: die Standardrechte sind
+	// CRSF 2Q, historische Korrektur AGENT-SEC-A7 / 839e738: die Standardrechte sind
 	// geschlossen - eine KUENFTIGE Tabelle (oder Sequenz) des Owners erbt keine Rechte
 	// fuer anon/authenticated, auch wenn ihre Migration das Revoke vergisst.
 	await t.test('DBPRIV: default privileges are closed - a table created after all migrations grants anon/authenticated nothing', async () => {

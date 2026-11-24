@@ -941,7 +941,7 @@
 						"property": "P1",
 						"status_before": "OPEN",
 						"status_after": "FIXED",
-						"affected_population": "Dashboard sessions without `kind`, i.e. issued before 2026-10-14 (commit 2edae68). Their 7-day lifetime ends by about 2026-10-21; the defect was fixed in code regardless of that expiry.",
+						"affected_population": "Dashboard sessions without `kind`, i.e. issued before 2026-10-14 (commit 7202b07). Their 7-day lifetime ends by about 2026-10-21; the defect was fixed in code regardless of that expiry.",
 						"root_cause": "freshAuthorityRequired decides sessions without kind by noContractCodeByQuorum (eth_getCode at Alchemy AND Infura). On POST {action} it ran after the per-IP gate but before the per-wallet gate (dashboard-action-wallet) and with no global gate; on DELETE (sign-out, ?telegram=1) after only the per-IP gate. The rate-limit placement assumed that freshAuthorityRequired is local, which holds only for typed sessions.",
 						"code_change": "api/dashboard.mjs: new helper legacyKindLookupAdmitted(response, session) - for a session without kind it applies the existing per-wallet action gate (dashboard-action-wallet, 10/600 s) and the existing global dual-RPC action budget (dashboard-action-verify-global, 100/600 s, META-AUDIT M-2) and writes the 429 itself; typed sessions pass through untouched. Called before freshAuthorityRequired on POST {action}, DELETE sign-out and DELETE ?telegram=1; on POST the later wallet gate now runs only for typed sessions (no double charge). freshAuthorityRequired, noContractCodeByQuorum, verifyFreshAuthority, SIWE and ERC-1271 are unchanged.",
 						"before_behavior": "A legacy session triggered two provider requests per request with only the per-IP limit in front; on POST the wallet limit could deny only after the provider work (429 after the RPCs); DELETE had no wallet or global limit. IP rotation with one valid legacy session drove unbounded provider requests.",
@@ -1527,13 +1527,13 @@
 				{
 					"id": "mutations.schema.json",
 					"kind": "SCHEMA_SCOPE_EXTENDED",
-					"reason": "edits[].file may now also be exactly .npmrc (project npm configuration; ignore-scripts), so the historical fix b706956/51c0cd4 can be checked by a known-bad mutation; no other path added, no threshold or class changed"
+					"reason": "edits[].file may now also be exactly .npmrc (project npm configuration; ignore-scripts), so the historical fix bf5aa64/6d38491 can be checked by a known-bad mutation; no other path added, no threshold or class changed"
 				}
 			]
 		},
 		{
 			"crsf_version": "1.0-draft-phase2r",
-			"summary": "Phase 2R: CR-VERIFY-003 remaining historical fixes. cad24d4 (.vercelignore) and b647281 (npm ci) PROVEN at E4 with the real Vercel CLI locally (no deployment, no network); b706956 registry signatures stays MISSING_EVIDENCE (EXTERNAL_EVIDENCE_REQUIRED: npm needs the Sigstore TUF mirror online). Every historical commit classified; future commits need a Security-Fix: trailer. No application change, no finding.",
+			"summary": "Phase 2R: CR-VERIFY-003 remaining historical fixes. 52ceff0 (.vercelignore) and 0095c1e (npm ci) PROVEN at E4 with the real Vercel CLI locally (no deployment, no network); bf5aa64 registry signatures stays MISSING_EVIDENCE (EXTERNAL_EVIDENCE_REQUIRED: npm needs the Sigstore TUF mirror online). Every historical commit classified; future commits need a Security-Fix: trailer. No application change, no finding.",
 			"changes": [
 				{
 					"id": "CR-VERIFY-003",
@@ -1550,7 +1550,7 @@
 				{
 					"id": "mutations.schema.json",
 					"kind": "SCHEMA_SCOPE_EXTENDED",
-					"reason": "edits[].file may now also be exactly .vercelignore (root only; anchored alternative, no wildcard), so the historical fix cad24d4 can be checked by known-bad mutations; self-test fixtures MS1-MS7 prove that other dotfiles and variants (.env, .gitignore, .npmrc.bak, docs/.npmrc, .vercelignore.orig, x/.vercelignore, .github/workflows/ci.yml) remain invalid targets; no threshold or class changed"
+					"reason": "edits[].file may now also be exactly .vercelignore (root only; anchored alternative, no wildcard), so the historical fix 52ceff0 can be checked by known-bad mutations; self-test fixtures MS1-MS7 prove that other dotfiles and variants (.env, .gitignore, .npmrc.bak, docs/.npmrc, .vercelignore.orig, x/.vercelignore, .github/workflows/ci.yml) remain invalid targets; no threshold or class changed"
 				},
 				{
 					"id": "evidence.schema.json+mutations.schema.json",
@@ -1591,7 +1591,7 @@
 				{
 					"id": "mutations.schema.json",
 					"kind": "SCHEMA_SCOPE_EXTENDED",
-					"reason": "edits[].file may now also be exactly package.json at the repository root (anchored alternative, no wildcard), so the check chain of b706956 can be weakened by known-bad mutations; self-test fixtures MS8 (package-lock.json) and MS9 (docs/package.json) remain invalid targets; no threshold or class changed"
+					"reason": "edits[].file may now also be exactly package.json at the repository root (anchored alternative, no wildcard), so the check chain of bf5aa64 can be weakened by known-bad mutations; self-test fixtures MS8 (package-lock.json) and MS9 (docs/package.json) remain invalid targets; no threshold or class changed"
 				},
 				{
 					"id": "evidence.schema.json+mutations.schema.json",
@@ -3570,7 +3570,7 @@
 		},
 		{
 			"crsf_version": "1.0-draft-phase2zl",
-			"summary": "Aave v3 Ethereum as the first end-to-end protocol path (no transaction code): new pure module src/aave-cover-readiness.mjs (exact deployment classes SUPPORTED/UNSUPPORTED/AMBIGUOUS/DEPRECATED, Nexus mapping classes MATCHED/AMBIGUOUS/UNSUPPORTED, Terms/PoL readiness, one server-side purchase readiness decision with fixed, non-overridable external blockers CR-TERMS-002, CR-POL-002 and CR-PURCHASE-008/P3, cover status ACTIVE_COVER/NO_ACTIVE_COVER/UNKNOWN/UNSUPPORTED, support matrix docs/aave-v3-ethereum-support.json). The cover details show the readiness as BLOCKED with neutral reasons. 60 s / 120 s resolved: the unreachable execution loader refuses quote or capacity of 60 s or more and every execution session ends at the older fetch time + 60 s. New control CR-NEXUS-007 (P1-P6, E3 + E4 27 KILLED). Three mutation anchors re-targeted (one broken by the dashboard redesign c0ea347, two by the new session bound). CR-TERMS-002, CR-POL-002 and CR-PURCHASE-008 P3 unchanged (MISSING_EVIDENCE).",
+			"summary": "Aave v3 Ethereum as the first end-to-end protocol path (no transaction code): new pure module src/aave-cover-readiness.mjs (exact deployment classes SUPPORTED/UNSUPPORTED/AMBIGUOUS/DEPRECATED, Nexus mapping classes MATCHED/AMBIGUOUS/UNSUPPORTED, Terms/PoL readiness, one server-side purchase readiness decision with fixed, non-overridable external blockers CR-TERMS-002, CR-POL-002 and CR-PURCHASE-008/P3, cover status ACTIVE_COVER/NO_ACTIVE_COVER/UNKNOWN/UNSUPPORTED, support matrix docs/aave-v3-ethereum-support.json). The cover details show the readiness as BLOCKED with neutral reasons. 60 s / 120 s resolved: the unreachable execution loader refuses quote or capacity of 60 s or more and every execution session ends at the older fetch time + 60 s. New control CR-NEXUS-007 (P1-P6, E3 + E4 27 KILLED). Three mutation anchors re-targeted (one broken by the dashboard redesign 46ba8ec, two by the new session bound). CR-TERMS-002, CR-POL-002 and CR-PURCHASE-008 P3 unchanged (MISSING_EVIDENCE).",
 			"changes": [
 				{
 					"id": "CR-NEXUS-007",
@@ -3592,7 +3592,7 @@
 				{
 					"id": "MUT-CR-BROWSER-004-P1-2PD",
 					"kind": "MUTATION_ANCHOR_UPDATED",
-					"reason": "the dashboard redesign (c0ea347) sets the same inventoried Telegram href inside a loop over the Telegram and Agent buttons, one indentation level deeper; the case was re-targeted to the same weakening (fixed https://t.me/ prefix dropped) and is still KILLED by the same test and message. The anchor had no unique match since c0ea347; that commit ran no mutation verify."
+					"reason": "the dashboard redesign (46ba8ec) sets the same inventoried Telegram href inside a loop over the Telegram and Agent buttons, one indentation level deeper; the case was re-targeted to the same weakening (fixed https://t.me/ prefix dropped) and is still KILLED by the same test and message. The anchor had no unique match since 46ba8ec; that commit ran no mutation verify."
 				},
 				{
 					"id": "MUT-CR-PURCHASE-008-P6-P4HTTLDEADLINE",
@@ -3712,17 +3712,17 @@
 		},
 		{
 			"crsf_version": "1.0-draft-phase2zq",
-			"summary": "Framework maintenance only (22.10.2026), no control, threshold, property, evidence level or expected result changed and no application file touched. (1) Two mutation anchors were no longer exactly-once and made the framework invalid: MUT-CR-QUOTE-008-P1-QTGLOBALRATE (Aave quote path) matched twice after the Uniswap quote path (070693b) added a word-identical global quote limiter line; MUT-CR-VERIFY-003-P1-2SSIGNONE matched zero times after 61357f8 appended the runtime-stack guard to check:ci (unseen while the case was NOT_RUN without npm_network). Both are re-anchored to the same weakening with stable neighbouring context, the existing disambiguation pattern of MUT-CR-QUOTE-008-P1-UNIGLOBALRATE. (2) The fix-register scanner documented that generated reports are not scanned but did not exclude security/reports/out/, so a stale report in a working copy failed CR-VERIFY-003 while a fresh checkout passed (fail closed, never fail open). (3) New test/crsf-mutation-anchors.test.mjs applies every catalogue case with the real executor in test:ci, so a broken anchor fails immediately instead of only in security:verify.",
+			"summary": "Framework maintenance only (22.10.2026), no control, threshold, property, evidence level or expected result changed and no application file touched. (1) Two mutation anchors were no longer exactly-once and made the framework invalid: MUT-CR-QUOTE-008-P1-QTGLOBALRATE (Aave quote path) matched twice after the Uniswap quote path (9537aa6) added a word-identical global quote limiter line; MUT-CR-VERIFY-003-P1-2SSIGNONE matched zero times after 46be1d8 appended the runtime-stack guard to check:ci (unseen while the case was NOT_RUN without npm_network). Both are re-anchored to the same weakening with stable neighbouring context, the existing disambiguation pattern of MUT-CR-QUOTE-008-P1-UNIGLOBALRATE. (2) The fix-register scanner documented that generated reports are not scanned but did not exclude security/reports/out/, so a stale report in a working copy failed CR-VERIFY-003 while a fresh checkout passed (fail closed, never fail open). (3) New test/crsf-mutation-anchors.test.mjs applies every catalogue case with the real executor in test:ci, so a broken anchor fails immediately instead of only in security:verify.",
 			"changes": [
 				{
 					"id": "MUT-CR-QUOTE-008-P1-QTGLOBALRATE",
 					"kind": "MUTATION_ANCHOR_UPDATED",
-					"reason": "the global quote limiter line of the Aave quote path now also exists, word-identical, in the Uniswap quote path (070693b), so the anchor occurred twice and the case was INVALID. Re-anchored with the following line: \"\\t\\tif (!await rateLimitFor(response, nexus-quote-global, all, ...LIMITS.quoteGlobal)) return;\\n\\t\\tconst result = await quote(\" -> \"\\t\\tconst result = await quote(\". Same weakening (only the Aave global quote budget removed; the Uniswap limiter stays, asserted by test/crsf-mutation-anchors.test.mjs), same tests, same expected failure, expected_result KILLED unchanged."
+					"reason": "the global quote limiter line of the Aave quote path now also exists, word-identical, in the Uniswap quote path (9537aa6), so the anchor occurred twice and the case was INVALID. Re-anchored with the following line: \"\\t\\tif (!await rateLimitFor(response, nexus-quote-global, all, ...LIMITS.quoteGlobal)) return;\\n\\t\\tconst result = await quote(\" -> \"\\t\\tconst result = await quote(\". Same weakening (only the Aave global quote budget removed; the Uniswap limiter stays, asserted by test/crsf-mutation-anchors.test.mjs), same tests, same expected failure, expected_result KILLED unchanged."
 				},
 				{
 					"id": "MUT-CR-VERIFY-003-P1-2SSIGNONE",
 					"kind": "MUTATION_ANCHOR_UPDATED",
-					"reason": "check:ci now ends with \"node scripts/check-runtime-stack.mjs && npm run check:signaturen\" (61357f8), so the old anchor \"node scripts/check-frontend.mjs && npm run check:signaturen\\\",\\n\" occurred zero times (hidden while the case was NOT_RUN without npm_network). Re-anchored to \"node scripts/check-runtime-stack.mjs && npm run check:signaturen\\\",\\n\" -> \"node scripts/check-runtime-stack.mjs\\\",\\n\": the same weakening (npm audit signatures dropped from check:ci only; `check` keeps build:web in between and is not matched), same test and message, expected_result KILLED unchanged."
+					"reason": "check:ci now ends with \"node scripts/check-runtime-stack.mjs && npm run check:signaturen\" (46be1d8), so the old anchor \"node scripts/check-frontend.mjs && npm run check:signaturen\\\",\\n\" occurred zero times (hidden while the case was NOT_RUN without npm_network). Re-anchored to \"node scripts/check-runtime-stack.mjs && npm run check:signaturen\\\",\\n\" -> \"node scripts/check-runtime-stack.mjs\\\",\\n\": the same weakening (npm audit signatures dropped from check:ci only; `check` keeps build:web in between and is not matched), same test and message, expected_result KILLED unchanged."
 				},
 				{
 					"id": "fix-register-generated-reports",

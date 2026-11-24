@@ -1,5 +1,5 @@
 /**
- * CRSF Phase 2Q, CR-VERIFY-003 - historische Korrektur 20f9549 ("Heruntergeladene
+ * CRSF Phase 2Q, CR-VERIFY-003 - historische Korrektur f89f7a1 ("Heruntergeladene
  * Fonts gegen SHA-256 pruefen").
  *
  * Invariante: scripts/fetch-fonts.mjs schreibt KEINE Datei, deren SHA-256 nicht dem
@@ -61,14 +61,14 @@ globalThis.fetch = async (url) => { if (String(url) !== 'https://api.fontshare.c
 	}
 }
 
-test('HIST 20f9549 fonts whose SHA-256 does not match are never written and the build fails', () => {
+test('HIST f89f7a1 fonts whose SHA-256 does not match are never written and the build fails', () => {
 	const r = runWith(zip(NAMES.map((name) => [name, Buffer.from(`tampered ${name}`)])));
 	assert.equal(r.status, 1, `script exit ${r.status}: ${r.output.slice(0, 300)}`);
 	assert.match(r.output, /Pruefsumme stimmt nicht/);
 	assert.deepEqual(r.written, [], 'a file with a wrong checksum was written');
 });
 
-test('HIST 20f9549 the archive is checked completely before anything is written', () => {
+test('HIST f89f7a1 the archive is checked completely before anything is written', () => {
 	// Ein fehlendes Archivmitglied: auch die vorhandenen werden nicht geschrieben.
 	const r = runWith(zip(NAMES.slice(0, 2).map((name) => [name, Buffer.from('x')])));
 	assert.notEqual(r.status, 0);

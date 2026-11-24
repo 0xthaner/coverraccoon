@@ -3,20 +3,20 @@
  * Vercel-CLI entscheidet - geprueft mit der ECHTEN installierten CLI, lokal,
  * ohne Deployment und ohne Kontakt zu Vercel oder npm (test-support/vercel-cli-local.mjs).
  *
- * cad24d4 (.vercelignore): `vercel deploy` darf lokale Geheimnisdateien (.env,
+ * 52ceff0 (.vercelignore): `vercel deploy` darf lokale Geheimnisdateien (.env,
  *   .env.*) nicht hochladen; .env.example bleibt. Die echte CLI berechnet die
  *   Upload-Liste und meldet sie dem (lokalen, ablehnenden) API-Server. Gegenprobe
  *   ohne .vercelignore: dieselbe CLI wuerde .env und .env.production hochladen -
  *   die Probe ist nicht taub, und die CLI-Voreinstellung schuetzt nicht.
  *
- * b647281 (installCommand npm ci): `vercel build` fuehrt das installCommand aus
+ * 0095c1e (installCommand npm ci): `vercel build` fuehrt das installCommand aus
  *   der echten vercel.json aus, und das erzwingt das Lockfile - ein Lockfile, das
  *   nicht zur package.json passt, bricht den Build ab und bleibt unveraendert.
  *   Gegenprobe mit passendem Lockfile: derselbe Build laeuft durch.
  *
  * Nicht bewiesen: das Verhalten der Vercel-Build-Plattform selbst (sie fuehrt
  * dieselbe CLI-Logik aus, aber das ist hier nicht beobachtbar), Vercels zweiter
- * Installationslauf fuer Funktionen (abgedeckt durch die .npmrc, 51c0cd4).
+ * Installationslauf fuer Funktionen (abgedeckt durch die .npmrc, 6d38491).
  *
  * Ohne installierte Vercel-CLI werden beide Tests uebersprungen (erlaubter Skip,
  * scripts/skip-policy.mjs; in security:verify NOT_RUN, nie PASS).
@@ -57,7 +57,7 @@ async function uploadSet(withProjectIgnore) {
 	}
 }
 
-test('VERCEL-CLI cad24d4 the real CLI upload set excludes .env and .env.* (except .env.example)', { skip, timeout: 300_000 }, async () => {
+test('VERCEL-CLI 52ceff0 the real CLI upload set excludes .env and .env.* (except .env.example)', { skip, timeout: 300_000 }, async () => {
 	const control = await uploadSet(false);
 	assert.ok(Array.isArray(control.files), `control: the CLI reported no upload set: ${control.run.output.slice(-400)}`);
 	assert.ok(control.files.includes('.env') && control.files.includes('.env.production'), `control without .vercelignore would not upload .env (probe deaf?): ${control.files}`);
@@ -98,7 +98,7 @@ async function build(vercelJson, inSync) {
 	}
 }
 
-test('VERCEL-CLI b647281 vercel build runs the installCommand of vercel.json and it refuses a lockfile that does not match', { skip, timeout: 300_000 }, async () => {
+test('VERCEL-CLI 0095c1e vercel build runs the installCommand of vercel.json and it refuses a lockfile that does not match', { skip, timeout: 300_000 }, async () => {
 	const vercelJson = readFileSync('vercel.json', 'utf8');
 	const control = await build(vercelJson, true);
 	assert.equal(control.run.code, 0, `control build with a matching lockfile failed: ${control.run.output.slice(-600)}`);

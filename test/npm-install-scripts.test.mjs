@@ -1,5 +1,5 @@
 /**
- * CRSF Phase 2Q, CR-VERIFY-003 - historische Korrekturen b706956/51c0cd4
+ * CRSF Phase 2Q, CR-VERIFY-003 - historische Korrekturen bf5aa64/6d38491
  * ("Install-Scripts abschalten", .npmrc).
  *
  * Invariante: mit der .npmrc des Projekts fuehrt npm beim Installieren KEINE
@@ -36,7 +36,7 @@ function install({ withProjectNpmrc }) {
 	}
 }
 
-test('HIST b706956 the project .npmrc stops npm from running install lifecycle scripts', () => {
+test('HIST bf5aa64 the project .npmrc stops npm from running install lifecycle scripts', () => {
 	const control = install({ withProjectNpmrc: false });
 	assert.equal(control.status, 0, control.output.slice(0, 400));
 	assert.deepEqual(control.ran, ['ran-preinstall', 'ran-postinstall'], 'control run without .npmrc: scripts did not run (probe is deaf)');

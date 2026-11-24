@@ -61,7 +61,7 @@ function store() {
 		getRememberedWallets: async (chatId) => s.remembered.filter((r) => r.chat_id === String(chatId)).map((r) => r.wallet),
 		forgetRememberedWallet: async (chatId) => { s.remembered = s.remembered.filter((r) => r.chat_id !== String(chatId)); },
 		revokeDashboardSessions: async (wallet) => { s.revoked.push(wallet.toLowerCase()); return Date.now(); },
-		// Wie src/db.mjs auf 4f55789: nur bei GENAU einem Chat.
+		// Wie src/db.mjs auf 08d73c5: nur bei GENAU einem Chat.
 		unlinkWalletByWallet: async (wallet) => {
 			const matches = s.monitored.filter((r) => r.wallet === wallet.toLowerCase());
 			if (matches.length !== 1) return [];

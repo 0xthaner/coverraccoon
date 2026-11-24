@@ -2,7 +2,7 @@
 	EOA-Meta-Audit 15.10.2026, Befund H2: der Einmal-Verbrauch der Login-Challenge.
 
 	Alle Handler-Tests mocken consumeDashboardChallenge, und der Quelltext-Waechter
-	R36 sah seit aa78b6c das Entfernen von vier der fuenf Filter nicht mehr (die
+	R36 sah seit efe523c das Entfernen von vier der fuenf Filter nicht mehr (die
 	Lese-Funktion isDashboardChallengeOpen liegt im selben Ausschnitt).
 
 	Dieser Test laeuft gegen den ECHTEN Code in src/db.mjs mit dem ECHTEN supabase-js-

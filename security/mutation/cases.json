@@ -8037,7 +8037,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "AGENT-SEC-A7 / 638f10a reintroduced: default table privileges for anon/authenticated are not revoked",
+			"description": "AGENT-SEC-A7 / 839e738 reintroduced: default table privileges for anon/authenticated are not revoked",
 			"edits": [
 				{
 					"file": "supabase/migrations/20260924170000_revoke_public_default_privileges.sql",
@@ -8518,7 +8518,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "HARD-002 (75417e9) reintroduced: the operator CLI reports success without revoking",
+			"description": "HARD-002 (753dcff) reintroduced: the operator CLI reports success without revoking",
 			"edits": [
 				{
 					"file": "scripts/revoke-dashboard-wallet.mjs",
@@ -8939,7 +8939,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "4e52666 reintroduced: the browser wallet signs although the chain is not mainnet",
+			"description": "62d375b reintroduced: the browser wallet signs although the chain is not mainnet",
 			"edits": [
 				{
 					"file": "web/src/eoa-login.js",
@@ -8973,7 +8973,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "2cc2bac reintroduced: WalletConnect signs although the chain is not mainnet",
+			"description": "6be8566 reintroduced: WalletConnect signs although the chain is not mainnet",
 			"edits": [
 				{
 					"file": "web/src/eoa-login.js",
@@ -9143,7 +9143,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "cad24d4 reintroduced: the link page no longer learns which Telegram account it links to",
+			"description": "52ceff0 reintroduced: the link page no longer learns which Telegram account it links to",
 			"edits": [
 				{
 					"file": "api/link.mjs",
@@ -9555,7 +9555,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "META-AUDIT M-3 / 7207f7e (kept part) reintroduced: AppKit starts with send and swaps enabled",
+			"description": "META-AUDIT M-3 / 4f7dc5d (kept part) reintroduced: AppKit starts with send and swaps enabled",
 			"edits": [
 				{
 					"file": "web/src/main.js",
@@ -9571,7 +9571,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST META-AUDIT M-3 / 0f3a6ef AppKit starts with value-moving features off and with the own font \\(no third-party preloads\\)$",
+					"test": "^HIST META-AUDIT M-3 / a34dbe2 AppKit starts with value-moving features off and with the own font \\(no third-party preloads\\)$",
 					"message": "Expected values to be strictly deep-equal: \\+ actual - expect"
 				}
 			],
@@ -9589,7 +9589,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "0f3a6ef reintroduced: AppKit starts without the own font (eight third-party font preloads)",
+			"description": "a34dbe2 reintroduced: AppKit starts without the own font (eight third-party font preloads)",
 			"edits": [
 				{
 					"file": "web/src/main.js",
@@ -9605,7 +9605,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST META-AUDIT M-3 / 0f3a6ef AppKit starts with value-moving features off and with the own font \\(no third-party preloads\\)$",
+					"test": "^HIST META-AUDIT M-3 / a34dbe2 AppKit starts with value-moving features off and with the own font \\(no third-party preloads\\)$",
 					"message": "no own font: AppKit preloads fonts\\.reown\\.com"
 				}
 			],
@@ -9759,7 +9759,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "062201c reintroduced: a wallet linked to several chats exposes one arbitrary chat's settings",
+			"description": "2bc720f reintroduced: a wallet linked to several chats exposes one arbitrary chat's settings",
 			"edits": [
 				{
 					"file": "src/db.mjs",
@@ -9775,7 +9775,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST 062201c a wallet linked to several chats exposes no chat-specific metadata$",
+					"test": "^HIST 2bc720f a wallet linked to several chats exposes no chat-specific metadata$",
 					"message": "several chats: an arbitrary chat label/settings leaked \\+ act"
 				}
 			],
@@ -9793,7 +9793,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "062201c reintroduced: a wallet-authorized unlink picks one of several chats",
+			"description": "2bc720f reintroduced: a wallet-authorized unlink picks one of several chats",
 			"edits": [
 				{
 					"file": "src/db.mjs",
@@ -9828,7 +9828,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "b44f37a reintroduced: a private message need not come from the chat owner",
+			"description": "ea9d810 reintroduced: a private message need not come from the chat owner",
 			"edits": [
 				{
 					"file": "src/telegram-audit.mjs",
@@ -9862,7 +9862,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "e987990 reintroduced: links to any host pass the answer filter",
+			"description": "3ade07b reintroduced: links to any host pass the answer filter",
 			"edits": [
 				{
 					"file": "src/answer-filter.mjs",
@@ -9896,7 +9896,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "e987990 reintroduced: wallet addresses pass the answer filter",
+			"description": "3ade07b reintroduced: wallet addresses pass the answer filter",
 			"edits": [
 				{
 					"file": "src/answer-filter.mjs",
@@ -9930,7 +9930,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "cad24d4 reintroduced: the AI budget has no global cap",
+			"description": "52ceff0 reintroduced: the AI budget has no global cap",
 			"edits": [
 				{
 					"file": "src/ai-budget.mjs",
@@ -9964,7 +9964,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "7db17e8 reintroduced: a failing AI budget count allows private requests",
+			"description": "d2465e8 reintroduced: a failing AI budget count allows private requests",
 			"edits": [
 				{
 					"file": "src/ai-budget.mjs",
@@ -9998,7 +9998,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "d18c95b reintroduced: connect-src allows any https:/wss: origin again",
+			"description": "2c65dee reintroduced: connect-src allows any https:/wss: origin again",
 			"edits": [
 				{
 					"file": "vercel.json",
@@ -10032,7 +10032,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "d18c95b reintroduced: csp-report logs the page address (link and access codes)",
+			"description": "2c65dee reintroduced: csp-report logs the page address (link and access codes)",
 			"edits": [
 				{
 					"file": "api/csp-report.mjs",
@@ -10048,7 +10048,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST d18c95b csp-report logs only directive and blocked origin - never the page address or referrer with link codes$",
+					"test": "^HIST 2c65dee csp-report logs only directive and blocked origin - never the page address or referrer with link codes$",
 					"message": "Expected values to be strictly deep-equal: \\+ actual - expect"
 				}
 			],
@@ -10066,7 +10066,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "d18c95b reintroduced: the frontend guard no longer rejects innerHTML",
+			"description": "2c65dee reintroduced: the frontend guard no longer rejects innerHTML",
 			"edits": [
 				{
 					"file": "scripts/check-frontend.mjs",
@@ -10100,7 +10100,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "20f9549 reintroduced: downloaded fonts are written without the SHA-256 check",
+			"description": "f89f7a1 reintroduced: downloaded fonts are written without the SHA-256 check",
 			"edits": [
 				{
 					"file": "scripts/fetch-fonts.mjs",
@@ -10116,7 +10116,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST 20f9549 fonts whose SHA-256 does not match are never written and the build fails$",
+					"test": "^HIST f89f7a1 fonts whose SHA-256 does not match are never written and the build fails$",
 					"message": "script exit 0: Lade Satoshi von Fontshare \\(Versuch 1/3\\) \\.\\.\\."
 				}
 			],
@@ -10134,7 +10134,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "b706956/51c0cd4 reintroduced: the project .npmrc allows install scripts",
+			"description": "bf5aa64/6d38491 reintroduced: the project .npmrc allows install scripts",
 			"edits": [
 				{
 					"file": ".npmrc",
@@ -10150,7 +10150,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^HIST b706956 the project \\.npmrc stops npm from running install lifecycle scripts$",
+					"test": "^HIST bf5aa64 the project \\.npmrc stops npm from running install lifecycle scripts$",
 					"message": "install scripts ran despite the project \\.npmrc \\+ actual - ex"
 				}
 			],
@@ -10168,7 +10168,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "aa77699 reintroduced: logs are kept far beyond 90 days",
+			"description": "d063da5 reintroduced: logs are kept far beyond 90 days",
 			"edits": [
 				{
 					"file": "src/db.mjs",
@@ -10202,7 +10202,7 @@
 					"property": "P1"
 				}
 			],
-			"description": "bc42b0a reintroduced: analytics URLs keep the query (access and link codes)",
+			"description": "7c4b2a9 reintroduced: analytics URLs keep the query (access and link codes)",
 			"edits": [
 				{
 					"file": "web/src/analytics.js",
@@ -10511,7 +10511,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 300000,
-			"description": "cad24d4 reintroduced: .vercelignore no longer excludes .env and .env.* (pre-fix: no ignore rules)",
+			"description": "52ceff0 reintroduced: .vercelignore no longer excludes .env and .env.* (pre-fix: no ignore rules)",
 			"edits": [
 				{
 					"file": ".vercelignore",
@@ -10528,7 +10528,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^VERCEL-CLI cad24d4 the real CLI upload set excludes \\.env and \\.env\\.\\* \\(except \\.env\\.example\\)$",
+					"test": "^VERCEL-CLI 52ceff0 the real CLI upload set excludes \\.env and \\.env\\.\\* \\(except \\.env\\.example\\)$",
 					"message": "the real Vercel CLI \\(.*\\) would upload secret files"
 				}
 			]
@@ -10546,7 +10546,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 300000,
-			"description": "cad24d4 weakened: .vercelignore keeps .env but no longer excludes .env.* (.env.production etc.)",
+			"description": "52ceff0 weakened: .vercelignore keeps .env but no longer excludes .env.* (.env.production etc.)",
 			"edits": [
 				{
 					"file": ".vercelignore",
@@ -10563,7 +10563,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^VERCEL-CLI cad24d4 the real CLI upload set excludes \\.env and \\.env\\.\\* \\(except \\.env\\.example\\)$",
+					"test": "^VERCEL-CLI 52ceff0 the real CLI upload set excludes \\.env and \\.env\\.\\* \\(except \\.env\\.example\\)$",
 					"message": "the real Vercel CLI \\(.*\\) would upload secret files"
 				}
 			]
@@ -10581,7 +10581,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 300000,
-			"description": "b647281 reintroduced: vercel.json has no installCommand (Vercel falls back to its default npm install)",
+			"description": "0095c1e reintroduced: vercel.json has no installCommand (Vercel falls back to its default npm install)",
 			"edits": [
 				{
 					"file": "vercel.json",
@@ -10598,7 +10598,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^VERCEL-CLI b647281 vercel build runs the installCommand of vercel\\.json and it refuses a lockfile that does not match$",
+					"test": "^VERCEL-CLI 0095c1e vercel build runs the installCommand of vercel\\.json and it refuses a lockfile that does not match$",
 					"message": "the real Vercel build \\(.*\\) installed despite a lockfile that does not match"
 				}
 			]
@@ -10616,7 +10616,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 300000,
-			"description": "b647281 weakened: installCommand npm install instead of npm ci",
+			"description": "0095c1e weakened: installCommand npm install instead of npm ci",
 			"edits": [
 				{
 					"file": "vercel.json",
@@ -10633,7 +10633,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^VERCEL-CLI b647281 vercel build runs the installCommand of vercel\\.json and it refuses a lockfile that does not match$",
+					"test": "^VERCEL-CLI 0095c1e vercel build runs the installCommand of vercel\\.json and it refuses a lockfile that does not match$",
 					"message": "the real Vercel build \\(.*\\) installed despite a lockfile that does not match"
 				}
 			]
@@ -10760,7 +10760,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 900000,
-			"description": "b706956 reintroduced: check:ci no longer runs npm audit signatures (pre-fix check chain)",
+			"description": "bf5aa64 reintroduced: check:ci no longer runs npm audit signatures (pre-fix check chain)",
 			"edits": [
 				{
 					"file": "package.json",
@@ -10770,7 +10770,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^NPM-SIGNATURES b706956 check:ci verifies registry signatures with the real npm and fails on a tampered package$",
+					"test": "^NPM-SIGNATURES bf5aa64 check:ci verifies registry signatures with the real npm and fails on a tampered package$",
 					"message": "check:ci verified no registry signature"
 				}
 			]
@@ -10795,7 +10795,7 @@
 			"expected_result": "KILLED",
 			"detection": "behavioral",
 			"timeout_ms": 900000,
-			"description": "b706956 weakened: npm audit signatures runs but its failure is ignored (|| true)",
+			"description": "bf5aa64 weakened: npm audit signatures runs but its failure is ignored (|| true)",
 			"edits": [
 				{
 					"file": "package.json",
@@ -10805,7 +10805,7 @@
 			],
 			"expected_failures": [
 				{
-					"test": "^NPM-SIGNATURES b706956 check:ci verifies registry signatures with the real npm and fails on a tampered package$",
+					"test": "^NPM-SIGNATURES bf5aa64 check:ci verifies registry signatures with the real npm and fails on a tampered package$",
 					"message": "check:ci accepted a package whose registry signature no longer matches"
 				}
 			]

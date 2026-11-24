@@ -128,7 +128,7 @@ test('HIST AGENT-SEC-A2 redeeming a Telegram access code yields no session: no c
 	assert.equal(res.headers['set-cookie'], undefined, 'the access code issued a session cookie');
 });
 
-test('HIST 062201c a wallet linked to several chats exposes no chat-specific metadata', async () => {
+test('HIST 2bc720f a wallet linked to several chats exposes no chat-specific metadata', async () => {
 	const row = (chat) => ({ chat_id: chat, wallet: WALLET, alerts_enabled: true, label: `label-${chat}`, is_primary: true, alert_thresholds: [7], weekly_summary: false });
 	dbAnswer = () => [row('101'), row('202')];
 	assert.deepEqual(await db.getWalletLinkStateByWallet(WALLET), { linked: true, link: null }, 'several chats: an arbitrary chat label/settings leaked');
@@ -211,7 +211,7 @@ test('HIST AGENT-SEC-A6 /api/config delivers a Telegram bot name only in Telegra
 	}
 });
 
-test('HIST d18c95b csp-report logs only directive and blocked origin - never the page address or referrer with link codes', async () => {
+test('HIST 2c65dee csp-report logs only directive and blocked origin - never the page address or referrer with link codes', async () => {
 	const logged = [];
 	const original = console.log;
 	console.log = (...args) => { logged.push(args.join(' ')); };

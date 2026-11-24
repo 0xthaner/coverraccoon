@@ -16,9 +16,9 @@
  *   W3 - nach der Signatur entzieht die Seite der Browser-Wallet die Freigabe;
  *   A2 - der Zugangscode verlaesst die sichtbare Adresse VOR dem Netzaufruf
  *        und wird nur per POST eingeloest;
- *   M-3 (verbleibender Teil von 7207f7e) - AppKit startet ohne Senden, Empfangen,
+ *   M-3 (verbleibender Teil von 4f7dc5d) - AppKit startet ohne Senden, Empfangen,
  *        Tauschen, Onramp, E-Mail- und Social-Login;
- *   0f3a6ef - AppKit bekommt die eigene Schrift (sonst laedt es acht Fremd-Preloads).
+ *   a34dbe2 - AppKit bekommt die eigene Schrift (sonst laedt es acht Fremd-Preloads).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -136,7 +136,7 @@ test('HIST AGENT-SEC-A2 the access code leaves the visible URL before the networ
 	assert.equal(page.calls.some((c) => c.key.startsWith('GET') && c.url.includes('AccessCode')), false, 'the code went out in a GET URL');
 });
 
-test('HIST META-AUDIT M-3 / 0f3a6ef AppKit starts with value-moving features off and with the own font (no third-party preloads)', async () => {
+test('HIST META-AUDIT M-3 / a34dbe2 AppKit starts with value-moving features off and with the own font (no third-party preloads)', async () => {
 	const kit = appKit();
 	const page = await loadPage('main.js', { search: LINK, routes: linkRoutes(), imports: kit.imports });
 	await run(page, '#walletconnect');
