@@ -32,18 +32,18 @@ function lifecycleText(kind, cover, previous, language) {
 	if (language === 'en') {
 		if (kind === 'renewed') return `✅ Renewal confirmed\n\n${product} · Cover #${cover.coverId}\nNew expiry: ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' }).format(new Date(cover.endsAt))}\n\nYour monitoring continues automatically.`;
 		if (kind === 'new') return `🛡 New cover detected\n\n${product} · Cover #${cover.coverId}\nMonitoring and expiry reminders are active.`;
-		if (kind === 'coverage') return `ℹ️ Cover amount changed\n\n${product} · Cover #${cover.coverId}\n${previous.amount ?? '—'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
+		if (kind === 'coverage') return `ℹ️ Cover amount changed\n\n${product} · Cover #${cover.coverId}\n${previous.amount ?? '-'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
 		return `ℹ️ Cover status changed\n\n${product} · Cover #${cover.coverId}\n${previous.status} → ${cover.status}`;
 	}
 	if (language === 'zh') {
 		if (kind === 'renewed') return `✅ 续保已确认\n\n${product} · 保障 #${cover.coverId}\n新到期日：${new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long' }).format(new Date(cover.endsAt))}\n\n监控将自动继续。`;
 		if (kind === 'new') return `🛡 检测到新保障\n\n${product} · 保障 #${cover.coverId}\n监控和到期提醒已启用。`;
-		if (kind === 'coverage') return `ℹ️ 保障金额已更改\n\n${product} · 保障 #${cover.coverId}\n${previous.amount ?? '—'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
+		if (kind === 'coverage') return `ℹ️ 保障金额已更改\n\n${product} · 保障 #${cover.coverId}\n${previous.amount ?? '-'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
 		return `ℹ️ 保障状态已更改\n\n${product} · 保障 #${cover.coverId}\n${previous.status} → ${cover.status}`;
 	}
 	if (kind === 'renewed') return `✅ Verlängerung bestätigt\n\n${product} · Cover #${cover.coverId}\nNeuer Ablauf: ${new Intl.DateTimeFormat('de-AT', { dateStyle: 'long' }).format(new Date(cover.endsAt))}\n\nDie Überwachung läuft automatisch weiter.`;
 	if (kind === 'new') return `🛡 Neues Cover erkannt\n\n${product} · Cover #${cover.coverId}\nÜberwachung und Ablaufwarnungen sind aktiv.`;
-	if (kind === 'coverage') return `ℹ️ Deckungssumme geändert\n\n${product} · Cover #${cover.coverId}\n${previous.amount ?? '—'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
+	if (kind === 'coverage') return `ℹ️ Deckungssumme geändert\n\n${product} · Cover #${cover.coverId}\n${previous.amount ?? '-'} ${previous.asset_symbol ?? ''} → ${formatAmount(cover, language)}`;
 	return `ℹ️ Cover-Status geändert\n\n${product} · Cover #${cover.coverId}\n${previous.status} → ${cover.status}`;
 }
 
@@ -106,7 +106,7 @@ async function sendWeeklySummaries(subscriptions, results, sendMessage, now, sto
 			const next = active.filter((cover) => cover.endsAt).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt))[0];
 			const totals = new Map();
 			for (const cover of active) { const symbol = cover.asset?.symbol || 'Cover'; totals.set(symbol, (totals.get(symbol) ?? 0) + (Number(cover.amount) || 0)); }
-			const totalText = [...totals].map(([symbol, amount]) => `${amount.toLocaleString(entry.language === 'en' ? 'en-US' : entry.language === 'zh' ? 'zh-CN' : 'de-AT')} ${symbol}`).join(' · ') || '—';
+			const totalText = [...totals].map(([symbol, amount]) => `${amount.toLocaleString(entry.language === 'en' ? 'en-US' : entry.language === 'zh' ? 'zh-CN' : 'de-AT')} ${symbol}`).join(' · ') || '-';
 			const text = entry.language === 'en'
 				? `📋 Weekly cover summary\n\n${entry.wallets.length} wallet(s) monitored\n${active.length} active cover(s)\nTotal cover: ${totalText}${next ? `\nNext expiry: ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(new Date(next.endsAt))}` : ''}`
 				: entry.language === 'zh'

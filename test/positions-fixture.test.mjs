@@ -121,7 +121,7 @@ function renderReal(positions, dashboard, lang = 'de') {
 		const t = translations[lang];
 		function renderUniswapSection() {} // der Uniswap-Abschnitt hat eigene Tests (uniswap-v3-dashboard.test.mjs)
 		function addTextElement(parent, tag, value, className = '') { const el = document.createElement(tag); if (className) el.className = className; el.textContent = String(value ?? ''); parent.appendChild(el); return el; }
-		function formatDate(iso) { return iso ? iso.slice(0, 10) : '—'; }
+		function formatDate(iso) { return iso ? iso.slice(0, 10) : '-'; }
 		let positionsState = state;
 		${main.slice(start, end)}
 		coverAttributionSlots = (window.dashboardData?.covers ?? []).filter((cover) => cover.status === 'active').map((cover) => { const slot = document.createElement('div'); slot.hidden = true; return { cover, slot }; });
@@ -180,7 +180,7 @@ test('H: no-cover variant: neutral wallet status, one primary action, three-row 
 	for (const card of byClass(list, 'position-card').filter((c) => !String(c.className).includes('position-unavailable'))) {
 		// Lido/Prime: Deckungsumfang von Produkt 97 nicht bestaetigt (25.10.2026) - kein "verfuegbar", keine Aktion.
 		if (card.textContent.startsWith('Aave v3 · Lido / Prime')) assert.match(card.textContent, /Nexus \| Deckungsumfang nicht bestätigt \| Nexus Mutual hat nicht bestätigt, dass dieses Produkt diesen Markt abdeckt\. CoverRaccoon bietet hier deshalb keine Cover-Zuordnung an\.$/);
-		else assert.match(card.textContent, /Nexus \| Passendes Produkt verfügbar \| Wallet-Cover \| Kein aktives passendes Cover erkannt \| Cover-Zuordnung \| — \| Cover-Details ansehen$/);
+		else assert.match(card.textContent, /Nexus \| Passendes Produkt verfügbar \| Wallet-Cover \| Kein aktives passendes Cover erkannt \| Cover-Zuordnung \| - \| Cover-Details ansehen$/);
 	}
 	assert.doesNotMatch(list.textContent, /Cover #|unversichert|nicht versichert|uninsured/);
 	assert.deepEqual(list.attributionSlots, []);

@@ -160,44 +160,44 @@ function greeting(firstName, language) {
 const helpTextDe = [
 	'CoverRaccoon-Befehle',
 	'',
-	'/start – Begrüßung anzeigen',
-	'/status – aktuellen Teststatus anzeigen',
-	'/covers – aktive Covers der verbundenen Wallet anzeigen',
-	'/dashboard – persönliches Dashboard öffnen',
-	'/rename_wallet Name – aktuelle Primär-Wallet benennen',
-	'/test_alert – simulierte Ablaufwarnung senden',
-	'/unlink_telegram – nur Telegram-Benachrichtigungen trennen',
-	'/unlink_wallet – Wallet vollständig trennen und alle Dashboard-Sitzungen abmelden',
-	'/language – Sprache ändern',
-	'/help – diese Hilfe anzeigen'
+	'/start: Begrüßung anzeigen',
+	'/status: aktuellen Teststatus anzeigen',
+	'/covers: aktive Covers der verbundenen Wallet anzeigen',
+	'/dashboard: persönliches Dashboard öffnen',
+	'/rename_wallet Name: aktuelle Primär-Wallet benennen',
+	'/test_alert: simulierte Ablaufwarnung senden',
+	'/unlink_telegram: nur Telegram-Benachrichtigungen trennen',
+	'/unlink_wallet: Wallet vollständig trennen und alle Dashboard-Sitzungen abmelden',
+	'/language: Sprache ändern',
+	'/help: diese Hilfe anzeigen'
 ].join('\n');
 
 const helpTextEn = [
 	'CoverRaccoon commands', '',
-	'/start – show welcome message',
-	'/status – show current status',
-	'/covers – show active covers for the linked wallet',
-	'/dashboard – open your personal dashboard',
-	'/rename_wallet Name – name the current primary wallet',
-	'/test_alert – send a simulated expiry alert',
-	'/unlink_telegram – disconnect Telegram notifications only',
-	'/unlink_wallet – fully disconnect the wallet and sign out all dashboard sessions',
-	'/language – change language',
-	'/help – show this help'
+	'/start: show welcome message',
+	'/status: show current status',
+	'/covers: show active covers for the linked wallet',
+	'/dashboard: open your personal dashboard',
+	'/rename_wallet Name: name the current primary wallet',
+	'/test_alert: send a simulated expiry alert',
+	'/unlink_telegram: disconnect Telegram notifications only',
+	'/unlink_wallet: fully disconnect the wallet and sign out all dashboard sessions',
+	'/language: change language',
+	'/help: show this help'
 ].join('\n');
 
 const helpTextZh = [
 	'CoverRaccoon 命令', '',
-	'/start – 显示欢迎信息',
-	'/status – 显示当前状态',
-	'/covers – 显示已绑定钱包的有效保障',
-	'/dashboard – 打开个人仪表板',
-	'/rename_wallet 名称 – 命名当前主钱包',
-	'/test_alert – 发送模拟到期提醒',
-	'/unlink_telegram – 仅断开 Telegram 通知',
-	'/unlink_wallet – 完全断开钱包并退出所有仪表板会话',
-	'/language – 更改语言',
-	'/help – 显示帮助'
+	'/start: 显示欢迎信息',
+	'/status: 显示当前状态',
+	'/covers: 显示已绑定钱包的有效保障',
+	'/dashboard: 打开个人仪表板',
+	'/rename_wallet 名称: 命名当前主钱包',
+	'/test_alert: 发送模拟到期提醒',
+	'/unlink_telegram: 仅断开 Telegram 通知',
+	'/unlink_wallet: 完全断开钱包并退出所有仪表板会话',
+	'/language: 更改语言',
+	'/help: 显示帮助'
 ].join('\n');
 
 const languageKeyboard = {

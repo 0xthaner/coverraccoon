@@ -526,7 +526,7 @@ function renderWith(state, dashboardData, lang = 'de', nextState = null) {
 		const t = translations[lang];
 		function renderUniswapSection() {} // der Uniswap-Abschnitt hat eigene Tests (uniswap-v3-dashboard.test.mjs)
 		function addTextElement(parent, tag, value, className = '') { const el = document.createElement(tag); if (className) el.className = className; el.textContent = String(value ?? ''); parent.appendChild(el); return el; }
-		function formatDate(iso) { return iso ? iso.slice(0, 10) : '—'; }
+		function formatDate(iso) { return iso ? iso.slice(0, 10) : '-'; }
 		let positionsState = state;
 		${main.slice(start, end)}
 		// Wie renderDashboard: je aktivem Cover oben ein leerer, versteckter Platz.
@@ -675,7 +675,7 @@ test('UI 12: each asset is its own row with separate symbol, amount and value', 
 	assert.equal(rows[0][3][1], 'als Sicherheit');
 	assert.deepEqual(byClass(core, 'asset-group-title').map((n) => n._text), ['Eingezahlt', 'Geliehen']);
 	const lido = byClass(list, 'position-card')[1];
-	assert.match(lido.textContent, /Geliehen \| —/);
+	assert.match(lido.textContent, /Geliehen \| -/);
 	assert.match(lido.textContent, /Health Factor \| keine Schulden/);
 });
 
@@ -1010,7 +1010,7 @@ test('FLOW 6/7/8: one Nexus action at protocol level - prominent without a cover
 	assert.equal(primary.textContent, 'Cover bei Nexus ansehen');
 	assert.equal(primary.className, 'nexus-action primary');
 	for (const card of byClass(none, 'position-card').filter((c) => !String(c.className).includes('position-unavailable'))) {
-		assert.equal(byClass(card, 'market-status')[0].textContent, 'Nexus | Passendes Produkt verfügbar | Wallet-Cover | Kein aktives passendes Cover erkannt | Cover-Zuordnung | —');
+		assert.equal(byClass(card, 'market-status')[0].textContent, 'Nexus | Passendes Produkt verfügbar | Wallet-Cover | Kein aktives passendes Cover erkannt | Cover-Zuordnung | -');
 		assert.deepEqual(links(card), [], 'keine Aktion in den Karten');
 	}
 	const withCover = renderWith({ wallet: WALLET, status: 'ok', data: SAMPLE }, { covers: COVERS });

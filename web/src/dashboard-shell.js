@@ -163,7 +163,7 @@ export function positionRows(positionsState, attribution) {
 	const { positions = [], checkedDeployments = [] } = positionsState.data;
 	const rows = (Array.isArray(positions) ? positions : []).map((position) => ({
 		protocol: 'Aave v3', network: 'Ethereum',
-		market: isText(position?.label) ? String(position.label) : '—',
+		market: isText(position?.label) ? String(position.label) : '-',
 		supplied: symbols(position?.supplied), borrowed: symbols(position?.borrowed),
 		netUsd: position?.totals?.netUsd,
 		status: positionStatus(position, attribution),
@@ -171,7 +171,7 @@ export function positionRows(positionsState, attribution) {
 	}));
 	for (const market of Array.isArray(checkedDeployments) ? checkedDeployments : []) {
 		if (market?.status === 'OK') continue;
-		rows.push({ protocol: 'Aave v3', network: 'Ethereum', market: isText(market?.label) ? String(market.label) : '—', supplied: [], borrowed: [], netUsd: null, status: 'NOT_READ', product: 'unknown' });
+		rows.push({ protocol: 'Aave v3', network: 'Ethereum', market: isText(market?.label) ? String(market.label) : '-', supplied: [], borrowed: [], netUsd: null, status: 'NOT_READ', product: 'unknown' });
 	}
 	return rows;
 }
@@ -223,15 +223,15 @@ export function summarize({ data, positionsState, attribution, now = Date.now() 
 function formatUsd(value, language) {
 	const number = Number(value);
 	return value !== null && value !== undefined && value !== '' && Number.isFinite(number)
-		? new Intl.NumberFormat(language === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'USD' }).format(number) : '—';
+		? new Intl.NumberFormat(language === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'USD' }).format(number) : '-';
 }
 function formatAmount(value, language) {
 	const number = Number(value);
-	return isText(value) && Number.isFinite(number) ? number.toLocaleString(language === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: 6 }) : '—';
+	return isText(value) && Number.isFinite(number) ? number.toLocaleString(language === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: 6 }) : '-';
 }
 function formatDate(iso, language) {
 	const time = typeof iso === 'string' ? Date.parse(iso) : NaN;
-	return Number.isFinite(time) ? new Intl.DateTimeFormat(language === 'de' ? 'de-AT' : 'en-GB', { dateStyle: 'medium' }).format(new Date(time)) : '—';
+	return Number.isFinite(time) ? new Intl.DateTimeFormat(language === 'de' ? 'de-AT' : 'en-GB', { dateStyle: 'medium' }).format(new Date(time)) : '-';
 }
 function formatTime(iso, language) {
 	const time = typeof iso === 'string' ? Date.parse(iso) : NaN;
@@ -255,7 +255,7 @@ function setText(doc, selector, value) {
 	if (node) node.textContent = String(value);
 }
 /* Status nie nur als Farbe: jedes Abzeichen traegt seinen Text und ein eigenes Zeichen. */
-const STATUS_MARK = { ATTRIBUTED: '●', CONFIRM: '◐', NO_ACTIVE_COVER: '○', UNAVAILABLE: '–', UNKNOWN: '?', NOT_READ: '!', SCOPE_UNCONFIRMED: '△' };
+const STATUS_MARK = { ATTRIBUTED: '●', CONFIRM: '◐', NO_ACTIVE_COVER: '○', UNAVAILABLE: '-', UNKNOWN: '?', NOT_READ: '!', SCOPE_UNCONFIRMED: '△' };
 function badge(doc, parent, status, t) {
 	const node = make(doc, parent, 'span', `status-badge status-${status.toLowerCase().replaceAll('_', '-')}`);
 	make(doc, node, 'span', 'status-mark', STATUS_MARK[status] ?? '·').setAttribute('aria-hidden', 'true');
@@ -301,7 +301,7 @@ function renderTable(doc, container, rows, t, language, { limit = Infinity } = {
 		make(doc, position, 'span', 'pos-value', row.market);
 		const detail = positionText(row, t);
 		if (detail) make(doc, position, 'small', 'pos-sub', detail);
-		make(doc, cell('exposure', t.columns.exposure), 'span', 'pos-value pos-number', row.status === 'NOT_READ' ? '—' : formatUsd(row.netUsd, language));
+		make(doc, cell('exposure', t.columns.exposure), 'span', 'pos-value pos-number', row.status === 'NOT_READ' ? '-' : formatUsd(row.netUsd, language));
 		const status = cell('status', t.columns.status);
 		badge(doc, status, row.status, t);
 		if (row.status !== 'NOT_READ') make(doc, status, 'small', 'pos-sub', t.product[row.product]);
@@ -364,7 +364,7 @@ function coverRow(doc, parent, cover, t, language, { past = false, days = null }
 	if (past) make(doc, name, 'span', 'status-badge status-past', cover.status === 'superseded' ? t.coverReplaced : t.coverEnded);
 	const facts = make(doc, card, 'div', 'cover-line-facts');
 	const fact = (label, value) => { const node = make(doc, facts, 'div', 'cover-fact'); make(doc, node, 'small', '', label); make(doc, node, 'span', '', value); };
-	fact(t.coverAmount, coverAmount(cover, language) || '—');
+	fact(t.coverAmount, coverAmount(cover, language) || '-');
 	fact(past ? t.coverEndedOn : t.coverEnds, formatDate(cover.endsAt, language));
 	if (!past && days !== null) fact(t.coverRemaining, days === 0 ? t.today : days === 1 ? t.daysLeftOne : t.daysLeftMany.replace('{n}', String(days)));
 	return card;
@@ -412,7 +412,7 @@ function renderNotifications(doc, data, t) {
 	if (data?.telegramLinked !== true || !settings) { make(doc, box, 'p', 'settings-copy', t.notifyUnlinked); return; }
 	const days = (Array.isArray(settings.alertThresholds) ? settings.alertThresholds : []).filter((day) => Number.isSafeInteger(day) && day >= 0).sort((a, b) => b - a);
 	const row = (label, value) => { const node = make(doc, box, 'div', 'settings-row'); make(doc, node, 'span', 'settings-label', label); make(doc, node, 'strong', 'settings-value', value); };
-	row(t.notifyThresholds, days.length ? days.map((day) => (day === 0 ? t.notifyExpiryDay : t.notifyDays.replace('{n}', String(day)))).join(', ') : '—');
+	row(t.notifyThresholds, days.length ? days.map((day) => (day === 0 ? t.notifyExpiryDay : t.notifyDays.replace('{n}', String(day)))).join(', ') : '-');
 	row(t.notifyWeekly, settings.weeklySummary === true ? t.notifyOn : t.notifyOff);
 	make(doc, box, 'p', 'settings-copy', t.notifyChange);
 }
@@ -481,9 +481,9 @@ export function renderDashboardShell(doc, { language, data, positionsState, attr
 
 	const summary = summarize({ data, positionsState, attribution, now });
 	const pending = summary.positionsStatus === 'loading' || summary.positionsStatus === 'idle';
-	setText(doc, '#metric-positions', summary.positionsDetected ?? '—');
+	setText(doc, '#metric-positions', summary.positionsDetected ?? '-');
 	setText(doc, '#metric-positions-note', pending ? t.loadingShort : summary.positionsDetected === null ? t.unavailableShort : t.positionsScope);
-	setText(doc, '#metric-uncovered', summary.withoutActiveCover ?? '—');
+	setText(doc, '#metric-uncovered', summary.withoutActiveCover ?? '-');
 	setText(doc, '#metric-uncovered-note', pending ? t.loadingShort : summary.withoutActiveCover === null ? t.unavailableShort : t.uncoveredNote);
 	const next = coverList(data).filter((cover) => cover.status === 'active' && Number.isFinite(Date.parse(cover.endsAt))).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt))[0];
 	setText(doc, '#metric-expiry-note', next ? formatDate(next.endsAt, language) : t.expiryNoteNone);

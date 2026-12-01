@@ -9,12 +9,12 @@ const en = {
 	expect: 'What your wallet shows', source: 'Data source', result: 'Result', tip: 'Tip',
 	s1Title: 'Connect wallet', s1Copy: 'Open the Agent, choose your wallet and confirm the login message. This only proves that you control the address.', s1Expect: 'A signature request. No transaction, no token approval. With a Safe, Safe{Wallet} may turn this into a SignMessageLib on-chain confirmation: it can cost gas, but it moves no value and grants no token approval.',
 	s2Title: 'Review dashboard', s2Copy: 'The Agent loads your cover data from CoverRaccoon. You see active cover, protected amount and expiry.', s2Expect: 'CoverRaccoon · Nexus Mutual · Ethereum. The Agent does not alter on-chain data.',
-	s3Title: 'Activate Telegram', s3Copy: 'Select “Connect Telegram” in the dashboard and start the bot. Your verified wallet is transferred securely – no second signature is needed.', s3Expect: 'Expiry reminders and a direct route back to the dashboard.',
-	capLanding: '1. Open the Agent and select “Connect wallet”.', capWallets: '2. Open your preferred wallet from the secure selector.', capSignature: '3. Review and sign the login message – without gas or approval.',
+	s3Title: 'Activate Telegram', s3Copy: 'Select “Connect Telegram” in the dashboard and start the bot. Your verified wallet is transferred securely, so no second signature is needed.', s3Expect: 'Expiry reminders and a direct route back to the dashboard.',
+	capLanding: '1. Open the Agent and select “Connect wallet”.', capWallets: '2. Open your preferred wallet from the secure selector.', capSignature: '3. Review and sign the login message. No gas, no approval.',
 	capDashboard: 'The dashboard brings cover, expiry and Telegram status together in one place.',
 	capTgStart: '1. Telegram opens the correct CoverRaccoon bot.', capTgVerify: '2. Verify the bot name and official username.', capTgReady: '3. After starting, Dashboard, Covers and Settings appear as buttons.',
 	s4Title: 'Set reminders', s4Copy: 'In Settings, enable notices 30, 14, 7, 3 or 1 day before expiry and on expiry day. A weekly summary is optional.', s4Expect: '“Remind tomorrow” postpones one notice without changing your general settings.',
-	securityEyebrow: 'Security', securityTitle: 'What the Agent will never request', sec1: 'No seed phrase or private key.', sec2: 'No payment for login or Telegram linking.', sec3: 'CoverRaccoon never holds customer funds.', sec4: 'No transactions – the Agent only asks for signatures.',
+	securityEyebrow: 'Security', securityTitle: 'What the Agent will never request', sec1: 'No seed phrase or private key.', sec2: 'No payment for login or Telegram linking.', sec3: 'CoverRaccoon never holds customer funds.', sec4: 'No transactions. The Agent only asks for signatures.',
 	disconnectTitle: 'Disconnecting', unlinkTg: 'Disconnect Telegram', unlinkTgCopy: 'Stops notifications. Your existing dashboard session remains active.', unlinkWallet: 'Fully disconnect wallet', unlinkWalletCopy: 'Stops Telegram and signs out every dashboard session for this wallet.',
 	cta: 'Ready? Open your personal area and connect your wallet.', ctaButton: 'Open Agent'
 };

@@ -90,7 +90,7 @@ const TEXTS = {
 const suggestedAmount = (asset) => (typeof asset?.suggestedAmount === 'string' ? asset.suggestedAmount : '');
 const DECIMAL = /^[0-9]{1,40}(\.[0-9]{1,18})?$/;
 
-const text = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '—');
+const text = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '-');
 
 function el(parent, tag, className = '', value = null) {
 	const node = document.createElement(tag);
@@ -120,7 +120,7 @@ function termsLink(parent, label, url) {
 
 function formatTime(iso, language) {
 	const ms = Date.parse(iso ?? '');
-	if (!Number.isFinite(ms)) return '—';
+	if (!Number.isFinite(ms)) return '-';
 	return new Intl.DateTimeFormat(language === 'de' ? 'de-AT' : 'en-GB', { timeStyle: 'medium', dateStyle: 'short' }).format(new Date(ms));
 }
 
@@ -186,7 +186,7 @@ export function createCoverPanel({ deploymentKey, post, language = 'en', now = (
 	function proofOfLossText(types) {
 		const list = Array.isArray(types) ? types.filter((type) => typeof type === 'string') : [];
 		if (list.length === 1 && t.pol[list[0]]) return t.pol[list[0]];
-		return `${t.polOther} ${list.join(', ') || '—'}`;
+		return `${t.polOther} ${list.join(', ') || '-'}`;
 	}
 
 	function renderForm(current, selectable) {

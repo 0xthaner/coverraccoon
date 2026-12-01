@@ -28,7 +28,7 @@ const TEXTS = {
 		amounts: 'Current LP amounts', exposure: 'Suggested exposure',
 		exposureHelp: 'Estimate of the current value of the assets in this LP position, valued with Chainlink prices. Not a guaranteed claim amount.',
 		fees: 'Uncollected fees', feesNote: 'Not included in suggested exposure',
-		provider: 'Nexus Mutual', productLine: 'Uniswap v3 – Single Protocol Cover', viewOptions: 'View cover options',
+		provider: 'Nexus Mutual', productLine: 'Uniswap v3 · Single Protocol Cover', viewOptions: 'View cover options',
 		notice: 'Impermanent loss and normal market losses are excluded: nothing here suggests they would be reimbursed. Quotes are for information only; cover cannot be taken out through CoverRaccoon yet.',
 		states: {
 			ZERO_LIQUIDITY: 'This position has no active liquidity, so no cover options are shown.',
@@ -80,7 +80,7 @@ const TEXTS = {
 		amounts: 'Aktuelle LP-Mengen', exposure: 'Vorgeschlagenes Engagement',
 		exposureHelp: 'Schätzung des aktuellen Werts der Assets in dieser LP-Position, bewertet mit Chainlink-Preisen. Kein garantierter Schadensbetrag.',
 		fees: 'Nicht eingesammelte Gebühren', feesNote: 'Nicht im vorgeschlagenen Engagement enthalten',
-		provider: 'Nexus Mutual', productLine: 'Uniswap v3 – Single Protocol Cover', viewOptions: 'Cover-Optionen ansehen',
+		provider: 'Nexus Mutual', productLine: 'Uniswap v3 · Single Protocol Cover', viewOptions: 'Cover-Optionen ansehen',
 		notice: 'Impermanent Loss und normale Marktverluste sind ausgenommen: nichts hier legt nahe, dass sie erstattet würden. Quotes dienen nur der Information; ein Abschluss über CoverRaccoon ist noch nicht möglich.',
 		states: {
 			ZERO_LIQUIDITY: 'Diese Position hat keine aktive Liquidität; daher werden keine Cover-Optionen angezeigt.',
@@ -127,7 +127,7 @@ const TEXTS = {
 
 export function uniswapTexts(language) { return TEXTS[language] ?? TEXTS.en; }
 
-const text = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '—');
+const text = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '-');
 
 function el(parent, tag, className = '', value = null) {
 	const node = document.createElement(tag);
@@ -154,15 +154,15 @@ function button(parent, label, onClick, className) {
 
 function formatAmount(value, language) {
 	const number = Number(value);
-	return typeof value === 'string' && value !== '' && Number.isFinite(number) ? number.toLocaleString(language === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: 6 }) : '—';
+	return typeof value === 'string' && value !== '' && Number.isFinite(number) ? number.toLocaleString(language === 'de' ? 'de-DE' : 'en-GB', { maximumFractionDigits: 6 }) : '-';
 }
 function formatUsd(value, language) {
 	const number = Number(value);
-	return typeof value === 'string' && value !== '' && Number.isFinite(number) ? new Intl.NumberFormat(language === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'USD' }).format(number) : '—';
+	return typeof value === 'string' && value !== '' && Number.isFinite(number) ? new Intl.NumberFormat(language === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: 'USD' }).format(number) : '-';
 }
 function formatTime(iso, language) {
 	const ms = Date.parse(iso ?? '');
-	if (!Number.isFinite(ms)) return '—';
+	if (!Number.isFinite(ms)) return '-';
 	return new Intl.DateTimeFormat(language === 'de' ? 'de-AT' : 'en-GB', { timeStyle: 'medium', dateStyle: 'short' }).format(new Date(ms));
 }
 const symbolOf = (token) => (typeof token?.symbol === 'string' ? token.symbol : '?');
@@ -202,9 +202,9 @@ function renderUniswapCard(parent, position, { t, language, panelFor, openPanel 
 	el(card, 'small', 'position-kicker', `${t.kicker} · ${t.nft} #${text(tokenIdOf(position.tokenId))}`);
 	const figures = el(card, 'div', 'position-figures');
 	row(figures, t.feeTier, `${text(position.feeTierPercent)} %`);
-	row(figures, t.range, t.ranges[position.rangeState] ?? '—');
+	row(figures, t.range, t.ranges[position.rangeState] ?? '-');
 	row(figures, t.amounts, `${formatAmount(position.token0?.amount, language)} ${symbolOf(position.token0)} · ${formatAmount(position.token1?.amount, language)} ${symbolOf(position.token1)}`);
-	row(figures, t.exposure, position.suggestedExposureUsd ? formatUsd(position.suggestedExposureUsd, language) : '—', t.exposureHelp);
+	row(figures, t.exposure, position.suggestedExposureUsd ? formatUsd(position.suggestedExposureUsd, language) : '-', t.exposureHelp);
 	row(figures, t.fees, `${formatAmount(position.fees?.token0Amount, language)} ${symbolOf(position.token0)} · ${formatAmount(position.fees?.token1Amount, language)} ${symbolOf(position.token1)}`, t.feesNote);
 	if (position.nexus?.mapping === 'MATCHED') row(figures, t.provider, t.productLine);
 	if (position.coverOptions !== 'AVAILABLE') {
@@ -254,7 +254,7 @@ export function createUniswapPanel({ tokenId, post, language = 'en', now = () =>
 		const d = state.details;
 		el(root, 'p', 'cover-product', `${text(d.productName)} · ${text(d.productTypeName)}`);
 		const figures = el(root, 'div', 'cover-figures');
-		row(figures, t.product, `${text(d.productName)} – ${text(d.productTypeName)}`);
+		row(figures, t.product, `${text(d.productName)} · ${text(d.productTypeName)}`);
 		row(figures, t.exposurePanel, formatUsd(d.exposure?.suggestedExposure, language), t.exposureHelp);
 		const selectable = (Array.isArray(d.assets) ? d.assets : []).filter((asset) => asset.selectable === true);
 		const current = selectable.find((asset) => asset.symbol === state.asset) ?? selectable[0] ?? null;
@@ -268,7 +268,7 @@ export function createUniswapPanel({ tokenId, post, language = 'en', now = () =>
 		termsLink(terms, t.wording, d.wording?.url);
 		el(root, 'p', 'cover-disclaimer', t.notice);
 		if (!current) {
-			const reasons = (Array.isArray(d.assets) ? d.assets : []).map((asset) => `${text(asset.symbol)}: ${t.assetReasons[asset.reason] ?? '—'}`).join(' · ');
+			const reasons = (Array.isArray(d.assets) ? d.assets : []).map((asset) => `${text(asset.symbol)}: ${t.assetReasons[asset.reason] ?? '-'}`).join(' · ');
 			el(root, 'p', 'position-muted', `${t.noAsset} ${reasons}`.trim());
 			return;
 		}

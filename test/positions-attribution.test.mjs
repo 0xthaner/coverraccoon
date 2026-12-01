@@ -69,7 +69,7 @@ function load(server = fakeServer(), lang = 'de') {
 		const t = translations[lang];
 		function renderUniswapSection() {} // der Uniswap-Abschnitt hat eigene Tests (uniswap-v3-dashboard.test.mjs)
 		function addTextElement(parent, tag, value, className = '') { const el = document.createElement(tag); if (className) el.className = className; el.textContent = String(value ?? ''); parent.appendChild(el); return el; }
-		function formatDate(iso) { return iso ? iso.slice(0, 10) : '—'; }
+		function formatDate(iso) { return iso ? iso.slice(0, 10) : '-'; }
 		function authFetch() { throw new Error('im Test laeuft alles ueber den Server-Nachbau'); }
 		let positionsState = { wallet: null, status: 'idle', data: null };
 		${slice}
@@ -154,11 +154,11 @@ test('2/3/4: 2:1, 1:2 and 2:2 require confirmation; nothing is paired by order, 
 	assert.doesNotMatch(page.list().textContent, /Eindeutig|Vom Nutzer bestätigt/);
 });
 
-test('5: one position + no covers -> NO_ACTIVE_COVER, attribution "—"', async () => {
+test('5: one position + no covers -> NO_ACTIVE_COVER, attribution "-"', async () => {
 	const page = load();
 	await page.show(A, data([CORE]), []);
 	assert.equal(statusOf(page, CORE.deploymentKey), page.ATTRIBUTION.NONE);
-	assert.match(page.list().textContent, /Wallet-Cover \| Kein aktives passendes Cover erkannt \| Cover-Zuordnung \| —/);
+	assert.match(page.list().textContent, /Wallet-Cover \| Kein aktives passendes Cover erkannt \| Cover-Zuordnung \| -/);
 	assert.equal(attributionButtons(page.list()).length, 0);
 	assert.deepEqual(buttons(page.list()).map((n) => n._text), ['Cover-Details ansehen'], 'nur der Anzeige-Knopf der Position');
 });

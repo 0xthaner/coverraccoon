@@ -105,7 +105,7 @@ export async function maybeAlertOperator(eventType, { scope = null, fingerprint 
 		// Schwelle ueberschritten: genau ein Alert je Cooldown-Fenster.
 		if (!await gate(`alertcooldown:${rule.group}`, 1, ALERT_COOLDOWN_SECONDS)) return false;
 		const text = [
-			'⚠️ CoverRaccoon — Security-Alarm',
+			'⚠️ CoverRaccoon: Security-Alarm',
 			`Kategorie: ${rule.label}`,
 			scope ? `Scope: ${String(scope).slice(0, 64)}` : null,
 			`Schwelle überschritten (> ${rule.threshold} in ${Math.round(rule.window / 60)} min)`,
@@ -127,7 +127,7 @@ export async function alertOperatorCronFailure(reason, { gate = checkRateLimit, 
 		if (!alertingConfigured()) return false;
 		if (!await gate('alertcooldown:cron', 1, ALERT_COOLDOWN_SECONDS)) return false;
 		const text = [
-			'⚠️ CoverRaccoon — Cron-Fehler',
+			'⚠️ CoverRaccoon: Cron-Fehler',
 			`Bereich: ${String(reason ?? 'unbekannt').slice(0, 80)}`,
 			`Zeit: ${now().toISOString()}`
 		].join('\n');

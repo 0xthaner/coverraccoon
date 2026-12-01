@@ -578,7 +578,7 @@ test('UNI-UI a separate Uniswap card per NFT: pair, fee tier, NFT number, LP amo
 	const v = await mountSection('en');
 	const all = v.text();
 	for (const part of ['Uniswap v3 · Ethereum', 'Uniswap v3 · WETH/USDT', 'NFT #1387464', 'Fee tier', '0.30 %', 'In range', 'Current LP amounts', '1.5 WETH · 2,500 USDT', 'Suggested exposure', 'US$8,500.25',
-		'Uncollected fees', '0.01 WETH · 12 USDT', 'Not included in suggested exposure', 'Nexus Mutual', 'Uniswap v3 – Single Protocol Cover', 'View cover options',
+		'Uncollected fees', '0.01 WETH · 12 USDT', 'Not included in suggested exposure', 'Nexus Mutual', 'Uniswap v3 · Single Protocol Cover', 'View cover options',
 		'Impermanent loss and normal market losses are excluded', 'Quotes are for information only; cover cannot be taken out through CoverRaccoon yet.', 'Not a guaranteed claim amount.',
 		'This position has no active liquidity, so no cover options are shown.', 'Source: Uniswap v3 · Ethereum (live), valued with Chainlink price feeds']) assert.ok(all.includes(part), `missing: ${part}`);
 	assert.deepEqual(v.buttons().map((b) => b.textContent), ['View cover options'], 'one action, only for the active NFT');
@@ -595,7 +595,7 @@ test('UNI-UI quote view: product, provider, exposure, ETH/USDC selector, period,
 	const labels = v.buttons().map((b) => b.textContent);
 	assert.deepEqual(labels, ['ETH', 'USDC', '30 days', '90 days', '180 days', '365 days', 'Get informational quote'], 'cbBTC without a current price is not offered');
 	for (const label of labels) assert.doesNotMatch(label, FORBIDDEN_CTA, label);
-	for (const part of ['Uniswap v3 – Single Protocol Cover', 'Suggested exposure (LP principal, fees excluded)', 'Available capacity', '3628.96 ETH', 'Amount for the quote', '2.1 ETH', 'Converted with Chainlink ETH / USD = 4000 USD', 'Cover through CoverRaccoon', 'Not available yet']) assert.ok(v.text().includes(part), `missing: ${part}`);
+	for (const part of ['Uniswap v3 · Single Protocol Cover', 'Suggested exposure (LP principal, fees excluded)', 'Available capacity', '3628.96 ETH', 'Amount for the quote', '2.1 ETH', 'Converted with Chainlink ETH / USD = 4000 USD', 'Cover through CoverRaccoon', 'Not available yet']) assert.ok(v.text().includes(part), `missing: ${part}`);
 	v.button('USDC').click();
 	assert.ok(v.text().includes('8500.9 USDC'));
 	v.button('ETH').click();

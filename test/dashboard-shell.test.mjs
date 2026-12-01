@@ -176,8 +176,8 @@ test('DASH-VIEW the real page renders overview, table, covers, agent and setting
 test('DASH-VIEW without position data the overview shows neutral placeholders, never invented numbers', async () => {
 	const page = await dashboardPage({ dashboard: { ok: true, wallet: WALLET, checkedAt: new Date().toISOString(), telegramLinked: false, agentSettings: null, covers: [] } });
 	await page.settle();
-	assert.equal(text(page, '#metric-positions'), '—');
-	assert.equal(text(page, '#metric-uncovered'), '—');
+	assert.equal(text(page, '#metric-positions'), '-');
+	assert.equal(text(page, '#metric-uncovered'), '-');
 	assert.match(text(page, '#positions-table'), /Positions could not be loaded right now\./);
 	assert.match(text(page, '#attention-list'), /not available right now/);
 	assert.match(text(page, '#attention-list'), /Telegram expiry reminders are not connected/);
