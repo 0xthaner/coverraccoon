@@ -50,9 +50,9 @@ test('der Haftungsausschluss nennt die zwingenden Ausnahmen, deutsch und englisc
 });
 
 test('der Hinweis auf experimentell und moegliche Verluste steht zuerst, deutsch und englisch', () => {
-	assert.match(html, /<li id="disclaimer-1">Der Raccoon Agent ist experimentell und befindet sich in Entwicklung\./);
-	assert.match(main, /'Der Raccoon Agent ist experimentell[^']*Verluste[^']*Totalverlust verbunden\.'/);
-	assert.match(main, /'Raccoon Agent is experimental[^']*losses[^']*total loss\.'/);
+	assert.match(html, /<li id="disclaimer-1">CoverRaccoon ist experimentell und befindet sich in Entwicklung\./);
+	assert.match(main, /'CoverRaccoon ist experimentell[^']*Verluste[^']*Totalverlust verbunden\.'/);
+	assert.match(main, /'CoverRaccoon is experimental[^']*losses[^']*total loss\.'/);
 	assert.equal((html.match(/id="disclaimer-\d"/g) ?? []).length, 6);
 });
 

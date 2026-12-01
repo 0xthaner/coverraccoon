@@ -208,7 +208,7 @@ test('SA-L1 7: a fresh valid Safe signature disconnects Telegram, exactly once',
 	const session = auth.createDashboardSession(SAFE, Date.now(), 'contract');
 	const challenge = await freshAuth(h, session, 'telegram-disconnect');
 	assert.equal(challenge.freshSignatureRequired, true);
-	assert.match(challenge.message, /Disconnect Raccoon Agent Telegram cover notifications from this wallet\. This is not a transaction and does not authorize transfers, token approvals or purchases\./);
+	assert.match(challenge.message, /Disconnect CoverRaccoon Telegram cover notifications from this wallet\. This is not a transaction and does not authorize transfers, token approvals or purchases\./);
 	assert.match(challenge.message, /Chain ID: 1\n/);
 	assert.match(challenge.message, /- https:\/\/coverraccoon\.com\/telegram-disconnect$/);
 	const r = await call(h.handler, { method: 'DELETE', url: '/api/dashboard?telegram=1', headers: cookie(session), body: { token: challenge.token, signature: SIG_OWNER_A } });

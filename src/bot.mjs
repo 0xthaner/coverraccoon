@@ -135,19 +135,19 @@ async function sendMessage(chatId, text, options = {}) {
 function greeting(firstName, language) {
 	const name = firstName ? ` ${firstName}` : '';
 	if (language === 'zh') return [
-		`欢迎${name}使用 Raccoon Agent。🦝`, '',
+		`欢迎${name}使用 CoverRaccoon。🦝`, '',
 		'我会在你的 DeFi 保障到期前及时通知你。', '',
 		'当前状态：Telegram MVP，支持钱包绑定和 Coverraccoon 数据。', '',
 		'使用 /help 查看可用命令。'
 	].join('\n');
 	if (language === 'en') return [
-		`Welcome${name} to Raccoon Agent. 🦝`, '',
+		`Welcome${name} to CoverRaccoon. 🦝`, '',
 		'I will notify you in time before your DeFi cover expires.', '',
 		'Current status: Telegram MVP with wallet linking and Coverraccoon data.', '',
 		'Use /help to see the available commands.'
 	].join('\n');
 	return [
-		`Willkommen${name} beim Raccoon Agent. 🦝`,
+		`Willkommen${name} bei CoverRaccoon. 🦝`,
 		'',
 		'Ich werde dich später rechtzeitig informieren, bevor dein DeFi-Cover ausläuft.',
 		'',
@@ -158,7 +158,7 @@ function greeting(firstName, language) {
 }
 
 const helpTextDe = [
-	'Raccoon-Agent-Befehle',
+	'CoverRaccoon-Befehle',
 	'',
 	'/start – Begrüßung anzeigen',
 	'/status – aktuellen Teststatus anzeigen',
@@ -173,7 +173,7 @@ const helpTextDe = [
 ].join('\n');
 
 const helpTextEn = [
-	'Raccoon Agent commands', '',
+	'CoverRaccoon commands', '',
 	'/start – show welcome message',
 	'/status – show current status',
 	'/covers – show active covers for the linked wallet',
@@ -187,7 +187,7 @@ const helpTextEn = [
 ].join('\n');
 
 const helpTextZh = [
-	'Raccoon Agent 命令', '',
+	'CoverRaccoon 命令', '',
 	'/start – 显示欢迎信息',
 	'/status – 显示当前状态',
 	'/covers – 显示已绑定钱包的有效保障',
@@ -523,7 +523,7 @@ async function handleMessage(message, updateContext = {}) {
 			{
 				const existingWallet = await getWalletLink(message.chat.id);
 				if (existingWallet && !connectRequested) {
-					const schonAktiv = language === 'zh' ? 'Raccoon Agent 已启用 🦝' : language === 'en' ? 'Raccoon Agent is already active 🦝' : 'Raccoon Agent ist bereits aktiv 🦝';
+					const schonAktiv = language === 'zh' ? 'CoverRaccoon 已启用 🦝' : language === 'en' ? 'CoverRaccoon is already active 🦝' : 'CoverRaccoon ist bereits aktiv 🦝';
 					await sendMessage(message.chat.id,
 						schonAktiv,
 						{ reply_markup: await dashboardKeyboard(language, existingWallet.wallet, true) }
@@ -756,7 +756,7 @@ async function run() {
 				{ reply_markup: await dashboardKeyboard(language, wallet, true) });
 		}
 	});
-	console.log(`Raccoon Agent läuft als @${me.username}. Beenden mit Strg+C.`);
+	console.log(`CoverRaccoon läuft als @${me.username}. Beenden mit Strg+C.`);
 	console.log(`Automatische Ablaufprüfung alle ${alertIntervalMinutes} Minuten.`);
 	alertTimer = setInterval(runAlertCheck, alertIntervalMinutes * 60_000);
 	setTimeout(runAlertCheck, 10_000);
@@ -790,7 +790,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 		if (!polling) return;
 		polling = false;
 		clearInterval(alertTimer);
-		console.log('\nRaccoon Agent wird beendet …');
+		console.log('\nCoverRaccoon wird beendet …');
 		shutdownController.abort();
 		webServer?.close((error) => {
 			if (error) console.error('Webserver konnte nicht sauber beendet werden:', error.message);

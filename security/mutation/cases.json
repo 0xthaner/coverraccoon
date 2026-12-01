@@ -8695,8 +8695,8 @@
 			"edits": [
 				{
 					"file": "src/agent-knowledge.mjs",
-					"find": "instructions: `You explain Raccoon Agent",
-					"replace": "instructions: `${JSON.stringify(productFacts)}\\nYou explain Raccoon Agent"
+					"find": "instructions: `You explain CoverRaccoon",
+					"replace": "instructions: `${JSON.stringify(productFacts)}\\nYou explain CoverRaccoon"
 				}
 			],
 			"tests": [

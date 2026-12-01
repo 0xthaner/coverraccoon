@@ -131,7 +131,7 @@ const LEGITIMATE = [
 	'Der Wortlaut beschreibt dieses Ereignis grundsätzlich als möglichen Covered Event.',
 	'Die Bedingungen enthalten hierfür folgende Voraussetzungen: ein Fehler von mehr als 2,5 %.',
 	'Ob dein konkreter Vorfall diese Voraussetzungen erfüllt und ein Claim anerkannt wird, entscheidet der Nexus Mutual Claims-Prozess.',
-	'Eine Leistungs- oder Deckungszusage kann der Raccoon Agent nicht geben.',
+	'Eine Leistungs- oder Deckungszusage kann CoverRaccoon nicht geben.',
 	'Whether you are covered depends on the claims assessment.', 'Das ist nicht automatisch gedeckt.',
 	'Das heißt nicht, dass jeder Verlust gedeckt ist.', 'Gedeckte Ereignisse sind laut Wording Smart-Contract-Bugs und Oracle Failure.',
 	'Ausgeschlossen sind unter anderem Verluste durch Phishing.', 'The Claim Amount is the loss minus the 5% deductible.',

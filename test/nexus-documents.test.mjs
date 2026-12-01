@@ -802,7 +802,7 @@ test('SEC: document text cannot break out of the JSON data frame or forge metada
  * es sieht, und was beim Nutzer ankommt, wenn es sich nicht daran haelt.
  * ======================================================================== */
 
-const DECISION_DE = /entscheidet das Claims-Assessment von Nexus Mutual, nicht der Raccoon Agent/;
+const DECISION_DE = /entscheidet das Claims-Assessment von Nexus Mutual, nicht CoverRaccoon/;
 
 async function ask(question, modelAnswer, language = 'de') {
 	const { fetchImpl, calls, captured } = nexus({ modelAnswer });
@@ -814,8 +814,8 @@ test('CLAIM G: the answer prompt forbids coverage decisions, claim approvals and
 	const { instructions } = await ask('Was ist bei Aave v4 gedeckt?', 'Antwort.');
 	assert.match(instructions, /Never give a concrete coverage decision, claim approval, payout guarantee or insurance confirmation/);
 	assert.match(instructions, /not even conditionally/);
-	assert.match(instructions, /whether the incident satisfies the wording and whether a claim is accepted or paid is determined by Nexus Mutual's discretionary claims assessment under the applicable cover wording, not by Raccoon Agent/);
-	assert.match(instructions, /Raccoon Agent cannot give a coverage or payout commitment/);
+	assert.match(instructions, /whether the incident satisfies the wording and whether a claim is accepted or paid is determined by Nexus Mutual's discretionary claims assessment under the applicable cover wording, not by CoverRaccoon/);
+	assert.match(instructions, /CoverRaccoon cannot give a coverage or payout commitment/);
 	assert.match(instructions, /when asked which events or exclusions the wording lists, list them directly without refusing/);
 	assert.match(instructions, /Do not describe who votes or how claims are decided beyond what the supplied sources state/);
 });
@@ -849,7 +849,7 @@ test('CLAIM C: "bin ich versichert" separates the wording event from the claim d
 	const v4 = await ask('Wenn Aave v4 gehackt wird, bin ich dann versichert?', 'If the protocol is exploited, you are covered.', 'en');
 	assert.equal(v4.context.WORDING_PASSAGES.status, 'AVAILABLE');
 	assert.doesNotMatch(v4.answer, /you are covered/i);
-	assert.match(v4.answer, /determined by Nexus Mutual’s claims assessment, not by Raccoon Agent/);
+	assert.match(v4.answer, /determined by Nexus Mutual’s claims assessment, not by CoverRaccoon/);
 });
 
 test('CLAIM D: listing the covered events is answered directly and left untouched', async () => {

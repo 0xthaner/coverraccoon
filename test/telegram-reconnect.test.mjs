@@ -13,8 +13,8 @@ test('explicit connect requests enter signed flow even for an existing chat wall
  assert.match(bot, /newLinkRequest\(message.chat.id\)/);
 });
 test('ordinary start retains the already-active message', () => {
- assert.match(bot, /Raccoon Agent ist bereits aktiv/);
- assert.match(bot, /Raccoon Agent is already active/);
+ assert.match(bot, /CoverRaccoon ist bereits aktiv/);
+ assert.match(bot, /CoverRaccoon is already active/);
 });
 test('disconnect remains scoped to the Telegram chat', () => {
  const db = readFileSync('src/db.mjs', 'utf8');

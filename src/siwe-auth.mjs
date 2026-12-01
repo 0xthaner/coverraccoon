@@ -39,7 +39,7 @@ export const DASHBOARD_STATEMENT =
 
 /*
 	AUDIT E-L2, 14.10.2026: der Telegram-Text nennt jetzt das ZIEL der Verknuepfung.
-	Vorher stand dort nur "Raccoon Agent Telegram cover notifications"; wer einem
+	Vorher stand dort nur "CoverRaccoon Telegram cover notifications"; wer einem
 	anderen seinen eigenen Verknuepfungslink schickte ("bitte kurz bestaetigen"),
 	bekam dessen Wallet in den eigenen Chat, ohne dass der signierte Text das
 	verriet. Die Zielbeschreibung bildet ausschliesslich der Server aus der
@@ -59,7 +59,7 @@ export const TELEGRAM_TARGET = /^(?:@[A-Za-z0-9_]{5,32}|\[[A-Za-z0-9][A-Za-z0-9 
 
 export function telegramStatement(target) {
 	if (typeof target !== 'string' || !TELEGRAM_TARGET.test(target)) throw new Error('Telegram-Ziel fehlt oder ist ungueltig.');
-	return `Connect this wallet to Raccoon Agent Telegram cover notifications for Telegram ${target}. This does not authorize dashboard access, transactions, token approvals, transfers or purchases.`;
+	return `Connect this wallet to CoverRaccoon Telegram cover notifications for Telegram ${target}. This does not authorize dashboard access, transactions, token approvals, transfers or purchases.`;
 }
 
 export const DASHBOARD_RESOURCE_PATH = '/dashboard';
@@ -79,7 +79,7 @@ export const ACTION_PURPOSES = Object.freeze({
 	}),
 	'telegram-disconnect': Object.freeze({
 		resourcePath: '/telegram-disconnect',
-		statement: 'Disconnect Raccoon Agent Telegram cover notifications from this wallet. This is not a transaction and does not authorize transfers, token approvals or purchases.'
+		statement: 'Disconnect CoverRaccoon Telegram cover notifications from this wallet. This is not a transaction and does not authorize transfers, token approvals or purchases.'
 	})
 });
 

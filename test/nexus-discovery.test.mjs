@@ -68,5 +68,5 @@ test('the answer prompt explicitly authorizes only bounded catalogue identities'
  // Seit 10.10.2026 gibt es nur noch den privaten Antwort-Prompt.
  assert.equal(source.split('For QUERY_MODE CATALOG_DISCOVERY').length - 1, 1);
  assert.equal(source.split('Never give pricing, capacity, wording or annex for catalogue discovery').length - 1, 1);
- assert.match(source, /application\/project behind Raccoon Agent/);
+ assert.match(source, /application and project itself/);
 });

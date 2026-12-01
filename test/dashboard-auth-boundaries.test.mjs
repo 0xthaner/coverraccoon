@@ -323,7 +323,7 @@ test('R33 und R34 die Challenge traegt SIWE, die Nonceform bleibt', () => {
 	assert.ok(message.includes('\nChain ID: 1\n'));
 	assert.ok(message.includes('\nURI: https://coverraccoon.com\n'));
 	// Und der alte Klartext ist weg.
-	assert.equal(message.startsWith('Raccoon Agent\n'), false);
+	assert.equal(message.startsWith('CoverRaccoon\n'), false);
 	assert.equal(message.includes('Zweck: Persönliches Cover-Dashboard öffnen.'), false);
 });
 

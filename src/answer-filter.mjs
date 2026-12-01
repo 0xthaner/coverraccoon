@@ -64,8 +64,8 @@ const ZUSAGE = Object.fromEntries(Object.entries(ZUSAGEN).map(([sprache, muster]
 // Einschraenkung im selben Satzteil: Frage nach "ob", Verneinung, Verweis auf die Entscheidung.
 const EINSCHRAENKUNG = /\b(?:ob|whether|nicht|not|kein\w*|no|never|nie|niemals|cannot|can't|isn't|aren't|won't|entscheid\w*|decide\w*|decision|determin\w*|depend\w*|h(?:ä|ae)ngt|abh(?:ä|ae)ngig|assessment|pr(?:ü|ue)fung)\b/i;
 const ZUSAGE_ERSATZ = {
-	de: 'Ob ein konkreter Vorfall die Bedingungen erfüllt und ein Claim anerkannt oder ausgezahlt wird, entscheidet das Claims-Assessment von Nexus Mutual, nicht der Raccoon Agent; eine Deckungs- oder Leistungszusage kann der Raccoon Agent nicht geben.',
-	en: 'Whether a specific incident meets the conditions and whether a claim is accepted or paid is determined by Nexus Mutual’s claims assessment, not by Raccoon Agent; Raccoon Agent cannot give a coverage or payout commitment.'
+	de: 'Ob ein konkreter Vorfall die Bedingungen erfüllt und ein Claim anerkannt oder ausgezahlt wird, entscheidet das Claims-Assessment von Nexus Mutual, nicht CoverRaccoon; eine Deckungs- oder Leistungszusage kann CoverRaccoon nicht geben.',
+	en: 'Whether a specific incident meets the conditions and whether a claim is accepted or paid is determined by Nexus Mutual’s claims assessment, not by CoverRaccoon; CoverRaccoon cannot give a coverage or payout commitment.'
 };
 
 /** Saetze mit einer uneingeschraenkten Deckungs- oder Zahlungszusage ersetzen. */
