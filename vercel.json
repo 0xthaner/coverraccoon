@@ -4,7 +4,10 @@
   "buildCommand": "npm run build:web",
   "outputDirectory": "dist-web",
   "git": {
-    "deploymentEnabled": false
+    "deploymentEnabled": {
+      "**": false,
+      "public-release": true
+    }
   },
   "regions": ["fra1"],
   "crons": [

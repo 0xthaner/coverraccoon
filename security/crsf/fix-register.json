@@ -3242,6 +3242,16 @@
 	],
 	"commits": [
 		{
+			"commit": "2ff41cf",
+			"classification": "PROCESS",
+			"reason": "empty commit to trigger a deployment after the Git link; no code change"
+		},
+		{
+			"commit": "fd3f905",
+			"classification": "NOT_SECURITY_FIX",
+			"reason": "product rename Raccoon Agent to CoverRaccoon in UI, bot texts, legal pages and the SIWE statement wording; no logic change, tests and the mutation anchor follow the new wording"
+		},
+		{
 			"commit": "8d56a95",
 			"classification": "FRAMEWORK_EVIDENCE",
 			"reason": "CRSF evidence closure (CR-BROWSER-004); tests and evidence only"
