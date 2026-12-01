@@ -1,6 +1,6 @@
-# Raccoon Agent
+# CoverRaccoon
 
-Raccoon Agent verbindet eine Ethereum-Wallet mit Telegram, zeigt aktive DeFi-Covers
+CoverRaccoon verbindet eine Ethereum-Wallet mit Telegram, zeigt aktive DeFi-Covers
 im Dashboard und erinnert an bevorstehende Ablaufdaten. Die Wallet wird nur für eine
 Login-Signatur gebraucht; die WalletConnect-Sitzung wird danach sofort getrennt.
 Verlängerungen über den Agent sind derzeit auf Eis (letzter Stand: Tag `renew-auf-eis`).
