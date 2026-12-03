@@ -21,10 +21,23 @@ export function amountsDiffer(previous, current) {
 export const ALERT_THRESHOLDS_DAYS = [0, 1, 3, 7, 14, 30];
 const DAY_MS = 86_400_000;
 
+/*
+	Stufen zaehlen in Kalendertagen (Europe/Vienna), nicht in Stunden.
+	Vorher galt "Restzeit <= Tage * 24 h": Stufe 0 griff nur bei genau 0 ms
+	Restzeit, beim taeglichen Lauf also praktisch nie, und wer nur
+	"Ablauftag" gewaehlt hatte, bekam keine Warnung. Jetzt: 0 = laeuft heute
+	ab, 1 = morgen oder heute, 7 = in hoechstens 7 Kalendertagen usw. Die
+	kleinste gewaehlte Stufe, die passt, gewinnt.
+*/
+const ALERT_TIME_ZONE = 'Europe/Vienna';
+const tagFormat = new Intl.DateTimeFormat('en-CA', { timeZone: ALERT_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
+const kalendertag = (ms) => Date.parse(`${tagFormat.format(new Date(ms))}T00:00:00Z`) / DAY_MS;
+
 export function dueThreshold(endsAt, now = Date.now(), thresholds = ALERT_THRESHOLDS_DAYS) {
-	const remainingMs = Date.parse(endsAt) - now;
-	if (!Number.isFinite(remainingMs) || remainingMs < 0) return null;
-	return [...thresholds].sort((a, b) => a - b).find((days) => remainingMs <= days * DAY_MS) ?? null;
+	const ende = Date.parse(endsAt);
+	if (!Number.isFinite(ende) || ende < now) return null;
+	const tageBisAblauf = kalendertag(ende) - kalendertag(now);
+	return [...thresholds].sort((a, b) => a - b).find((days) => tageBisAblauf <= days) ?? null;
 }
 
 function lifecycleText(kind, cover, previous, language) {
