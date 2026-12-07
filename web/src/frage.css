@@ -860,3 +860,15 @@ button.frage-weg {
 		transform: scale(1.25);
 	}
 }
+
+/* Angemeldeter Bereich (07.12.2026): die Kugel rechts unten, auf dem Handy ueber der Navigation. */
+body.dashboard-mode .frage-zeile.klein {
+	left: auto;
+	right: 16px;
+}
+@media (max-width: 900px) {
+	body.dashboard-mode .frage-zeile.klein {
+		right: 14px;
+		bottom: calc(82px + env(safe-area-inset-bottom));
+	}
+}

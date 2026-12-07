@@ -19,6 +19,7 @@
 	KEIN innerHTML: alles ueber createElement und textContent.
 */
 import './frage.css';
+import { SEED_WOERTER } from './seed-woerter.js';
 
 const ENDPUNKT = 'https://assecura.xyz/api/frage';
 
@@ -223,7 +224,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 	} catch (e) {}
 	var hinweis = el('div', 'frage-hinweis');
 	hinweis.append(el('p', 'frage-hinweis-titel', 'Kurz vorweg'));
-	var hinweisText = el('p', '', 'Deine Frage geht ohne Angaben zu deiner Person und ohne deine Wallet an OpenAI, damit die passende Antwort ausgewählt wird. Gespeichert wird sie nicht. Bitte gib hier keine persönlichen Daten und keine Wallet-Adresse ein, und niemals eine Seed Phrase. ');
+	var hinweisText = el('p', '', 'Deine Frage geht ohne Angaben zu deiner Person und ohne deine Wallet an OpenAI, damit die passende Antwort ausgewählt wird. Gespeichert wird sie nicht. Bitte gib hier keine persönlichen Daten und keine Wallet-Adresse ein, und niemals eine Seed Phrase oder einen privaten Schlüssel. AI Raccoon stellt dir nie Fragen. ');
 	var hinweisDs = el('a', '', 'Mehr im Datenschutz');
 	hinweisDs.href = '/datenschutz#fragefenster';
 	hinweisText.append(hinweisDs);
@@ -532,15 +533,29 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		feld.focus();
 	});
 
+	/*
+		Eine eingefuegte Seed Phrase: mindestens zwoelf Woerter, fast alle aus der
+		BIP39-Liste. Normale Fragen, auch englische, kommen nie in die Naehe.
+	*/
+	function siehtNachSeed(text) {
+		var w = String(text).toLowerCase().match(/[a-z]+/g) || [];
+		if (w.length < 12) return false;
+		var treffer = w.filter(function (x) {
+			return SEED_WOERTER.has(x);
+		}).length;
+		return treffer >= 12 && treffer / w.length >= 0.75;
+	}
 	function senden(text) {
 		text = String(text || '').trim();
 		if (!text || laeuft || !gelesen) return;
 		start.hidden = true;
-		blase(text, 'besucher');
+		/* Sieht die Nachricht nach einer Seed Phrase oder einem privaten Schluessel aus, erscheint sie nicht einmal im Fenster. */
+		var geheim = siehtNachSeed(text) || /\b(?:0x)?[0-9a-f]{64}\b/i.test(text);
+		blase(geheim ? '••••••••••••' : text, 'besucher');
 		feld.value = '';
 		var platz = blase('Ich suche die passende Antwort.', 'assecura');
 		platz.classList.add('frage-wartet');
-		if (PERSOENLICH.some(function (r) {
+		if (geheim || PERSOENLICH.some(function (r) {
 			return r.test(text);
 		})) {
 			/* Die Frage mit persoenlichen Daten wird nicht gemerkt, nur der Hinweis. */
@@ -656,10 +671,10 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		darum wird bei jeder Aenderung neu geprueft.
 	*/
 	var eingehaengt = false;
+	var gross = window.matchMedia('(min-width: 1100px)');
 	function passt() {
 		if (!/^de\b/.test(document.documentElement.lang)) return false;
 		if (document.body.classList.contains('overlay-open')) return false;
-		if (!breit.matches && document.body.classList.contains('dashboard-mode')) return false;
 		return true;
 	}
 	function pruefen() {
@@ -675,6 +690,8 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 			else sprechUhr = setTimeout(sprechen, 4000);
 			geparkt();
 		}
+		/* Im angemeldeten Bereich nur die kleine Kugel, unter 1100 px ueber der Navigation; sie poppt dort nicht von selbst auf. */
+		zeile.classList.toggle('klein', document.body.classList.contains('dashboard-mode') && !gross.matches);
 		document.documentElement.classList.toggle('mit-frage', ja);
 		zeile.hidden = !ja;
 		if (!ja) {
@@ -689,5 +706,6 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 	new MutationObserver(pruefen).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 	new MutationObserver(pruefen).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 	breit.addEventListener('change', pruefen);
+	gross.addEventListener('change', pruefen);
 	pruefen();
 })();
