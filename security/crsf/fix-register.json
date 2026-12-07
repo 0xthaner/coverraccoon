@@ -3983,6 +3983,11 @@
 			"commit": "52c9247",
 			"classification": "NOT_SECURITY_FIX",
 			"reason": "initial commit (licence)"
+		},
+		{
+			"commit": "980bce5",
+			"classification": "NOT_SECURITY_FIX",
+			"reason": "expiry warning stages counted in calendar days (Vienna); trailer was forgotten, registered afterwards"
 		}
 	],
 	"commit_policy": "Every historical commit up to 1.0-draft-phase2r is classified by hash above (all commits, not only keyword matches). Every later commit must carry exactly one trailer \"Security-Fix: FIX-<id>[, FIX-<id>]\" (registered fixes) or \"Security-Fix: none - <reason>\" (>= 10 characters); the guard fails on a commit with neither (full history and shallow clones; not asserted without git)."

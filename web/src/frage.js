@@ -48,7 +48,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		text: 'Das waren viele Fragen auf einmal. Versuch es in einer Stunde wieder, oder frag in der Telegram-Gruppe von CoverRaccoon.',
 		links: [{ text: 'Telegram-Gruppe', href: 'https://t.me/+Y6GbY6W-nKYzODRk' }]
 	};
-	var VORSCHLAEGE = ['Was ist ein Cover?', 'Ist ein Cover eine Versicherung?', 'Was zeigt CoverRaccoon an?', 'Wann werde ich erinnert?'];
+	var VORSCHLAEGE = ['Was ist ein Cover?', 'Ist ein Cover eine Versicherung?', 'Was zeigt CoverRaccoon an?', 'Wann werde ich erinnert?', 'Was ist Nexus Mutual?', 'Was ist ein Smart Contract?', 'Was ist die Grace Period?', 'Gibt es einen Selbstbehalt?', 'Kann ich mehrere Wallets überwachen?', 'Was ist das Wording?', 'Brauche ich NXM?', 'Ist die Anmeldung sicher?'];
 
 	/* Dieselben einfarbigen Zeichen wie im Kontaktteil der Startseite. */
 	var ZEICHEN = [
@@ -166,7 +166,16 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 	zu.type = 'button';
 	zu.setAttribute('aria-label', 'Schließen');
 	zu.append(el('span'));
-	kopf.append(titel, zu);
+	zu.title = 'Schließen und Unterhaltung beenden';
+	/* Minimieren wie bei einem Programm am Desktop: das Fenster zieht sich in die Kugel zurueck, die Unterhaltung bleibt. */
+	var runter = el('button', 'frage-runter');
+	runter.type = 'button';
+	runter.setAttribute('aria-label', 'Minimieren');
+	runter.title = 'Minimieren';
+	runter.append(el('span'));
+	var knoepfe = el('div', 'frage-knoepfe');
+	knoepfe.append(runter, zu);
+	kopf.append(titel, knoepfe);
 
 	var verlauf = el('div', 'frage-verlauf');
 	verlauf.setAttribute('aria-live', 'polite');
@@ -180,7 +189,17 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		)
 	);
 	var vorschlaege = el('div', 'frage-vorschlaege');
-	VORSCHLAEGE.forEach(function (v) {
+	/* Bei jedem Seitenaufruf vier andere Beispielfragen im Fenster; die uebrigen zeigt die Pille. */
+	var GEMISCHT = VORSCHLAEGE.map(function (v) {
+		return { v: v, z: Math.random() };
+	})
+		.sort(function (x, y) {
+			return x.z - y.z;
+		})
+		.map(function (x) {
+			return x.v;
+		});
+	GEMISCHT.slice(0, 4).forEach(function (v) {
 		var b = el('button', 'frage-vorschlag', v);
 		b.type = 'button';
 		b.addEventListener('click', function () {
@@ -350,24 +369,61 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		fenster.hidden = false;
 		ortAnwenden();
 		document.documentElement.classList.add('frage-offen');
+		var ausKugel = zeile.classList.contains('geparkt');
+		zeile.classList.remove('geparkt', 'spricht');
+		if (ausKugel) {
+			zielSetzen();
+			fenster.classList.add('kommt');
+		}
 		requestAnimationFrame(function () {
 			fenster.classList.add('da');
 		});
 		if (still !== true) (gelesen ? feld : verstanden).focus();
 	}
-	function schliessen() {
-		merkeOffen(false);
-		fenster.classList.remove('da');
-		document.documentElement.classList.remove('frage-offen');
-		fenster.hidden = true;
-		oeffner.focus();
+	/* Wohin das Fenster beim Minimieren schrumpft: zur Mitte der Kugel. */
+	function zielSetzen() {
+		var f = fenster.getBoundingClientRect();
+		var o = oeffner.getBoundingClientRect();
+		fenster.style.setProperty('--zu-x', Math.round(o.left + o.width / 2 - (f.left + f.width / 2)) + 'px');
+		fenster.style.setProperty('--zu-y', Math.round(o.top + o.height / 2 - (f.top + f.height / 2)) + 'px');
 	}
+	var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+	function zuklappen(ende) {
+		if (fenster.hidden || fenster.classList.contains('geht')) return;
+		merkeOffen(false);
+		function fertig() {
+			fenster.classList.remove('da', 'geht', 'kommt');
+			document.documentElement.classList.remove('frage-offen');
+			fenster.hidden = true;
+			if (ende) leer();
+			geparkt();
+			oeffner.focus();
+		}
+		if (ende || ruhig.matches) return fertig();
+		zielSetzen();
+		fenster.classList.add('geht');
+		setTimeout(fertig, 280);
+	}
+	/* Ein Punkt an der Kugel zeigt: hier wartet eine minimierte Unterhaltung. */
+	function geparkt() {
+		var ja = eintraege.length > 0 && fenster.hidden;
+		zeile.classList.toggle('geparkt', ja);
+		oeffner.setAttribute('aria-label', ja ? 'AI Raccoon öffnen, Unterhaltung fortsetzen' : 'AI Raccoon öffnen');
+	}
+	fenster.addEventListener('animationend', function (e) {
+		if (e.animationName === 'frage-hoch') fenster.classList.remove('kommt');
+	});
 	oeffner.addEventListener('click', function () {
 		oeffnen();
 	});
-	zu.addEventListener('click', schliessen);
+	zu.addEventListener('click', function () {
+		zuklappen(true);
+	});
+	runter.addEventListener('click', function () {
+		zuklappen(false);
+	});
 	document.addEventListener('keydown', function (e) {
-		if (e.key === 'Escape' && !fenster.hidden) schliessen();
+		if (e.key === 'Escape' && !fenster.hidden) zuklappen(false);
 	});
 
 	function blase(text, wer) {
@@ -458,7 +514,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		offen = an;
 		if (eintraege.length) sichern();
 	}
-	leeren.addEventListener('click', function () {
+	function leer() {
 		eintraege = [];
 		gezeigt = [];
 		vorher = '';
@@ -470,8 +526,12 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		});
 		start.hidden = false;
 		leeren.hidden = true;
+	}
+	leeren.addEventListener('click', function () {
+		leer();
 		feld.focus();
 	});
+
 	function senden(text) {
 		text = String(text || '').trim();
 		if (!text || laeuft || !gelesen) return;
@@ -547,11 +607,30 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		lang, hoechstens sechsmal pro Seite. Schluss, sobald jemand den Chat
 		oeffnet.
 	*/
-	var SPRUECHE = ['Hallo! Kann ich helfen?'].concat(VORSCHLAEGE.slice(0, 3));
+	var SPRUECHE = ['Hallo! Kann ich helfen?'].concat(GEMISCHT.slice(4), GEMISCHT.slice(0, 4));
 	var WIE_OFT = 6;
 	var ruhe = false;
 	var mal = 0;
 	var sprechUhr;
+	/* Mit der Maus ueber der Kugel klappt sie zur Pille auf und zeigt eine Beispielfrage. */
+	var maus = window.matchMedia('(hover: hover) and (min-width: 1100px)');
+	var mausNr = 0;
+	var mausUhr;
+	oeffner.addEventListener('mouseenter', function () {
+		if (!maus.matches || zeile.classList.contains('klein')) return;
+		clearTimeout(mausUhr);
+		clearTimeout(sprechUhr);
+		if (zeile.classList.contains('spricht')) return;
+		sprechText.textContent = zeile.classList.contains('geparkt') ? 'Unterhaltung fortsetzen' : SPRUECHE[mausNr++ % SPRUECHE.length];
+		zeile.classList.add('spricht');
+	});
+	oeffner.addEventListener('mouseleave', function () {
+		if (!maus.matches) return;
+		mausUhr = setTimeout(function () {
+			zeile.classList.remove('spricht');
+			if (!ruhe && mal < WIE_OFT) sprechUhr = setTimeout(sprechen, 12000);
+		}, 350);
+	});
 	function sprechWeg() {
 		clearTimeout(sprechUhr);
 		zeile.classList.remove('spricht');
@@ -594,6 +673,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 			/* War das Fenster auf der vorigen Seite offen, geht es am Desktop hier wieder auf. */
 			if (wiederherstellen() && gelesen && breit.matches) oeffnen(true);
 			else sprechUhr = setTimeout(sprechen, 4000);
+			geparkt();
 		}
 		document.documentElement.classList.toggle('mit-frage', ja);
 		zeile.hidden = !ja;
