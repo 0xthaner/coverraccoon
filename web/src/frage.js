@@ -622,7 +622,18 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		lang, hoechstens sechsmal pro Seite. Schluss, sobald jemand den Chat
 		oeffnet.
 	*/
-	var SPRUECHE = ['Hallo! Kann ich helfen?'].concat(GEMISCHT.slice(4), GEMISCHT.slice(0, 4));
+	/*
+		Die Pille spricht als AI Raccoon, deshalb Angebote statt Beispielfragen:
+		"AI: Brauche ich NXM?" klaenge, als frage der Raccoon selbst.
+	*/
+	var ANGEBOTE = ['Frag mich, was ein Cover ist.', 'Ich erkläre dir Nexus Mutual.', 'Frag mich zur Grace Period.', 'Ich erklär dir Erinnerungen.', 'Frag mich zu Smart Contracts.', 'Ich erklär dir NXM.', 'Ich erklär dir das Wording.', 'Frag mich zum Selbstbehalt.'].map(function (v) {
+		return [Math.random(), v];
+	}).sort(function (x, y) {
+		return x[0] - y[0];
+	}).map(function (x) {
+		return x[1];
+	});
+	var SPRUECHE = ['Hallo! Frag mich zu Covers.'].concat(ANGEBOTE);
 	var WIE_OFT = 6;
 	var ruhe = false;
 	var mal = 0;
