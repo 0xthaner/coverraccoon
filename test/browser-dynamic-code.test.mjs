@@ -36,6 +36,7 @@ export const BROWSER_FILES = files(ROOT).sort();
 	- dashboard: Literal '/'.
 	- nexus-cover (P3, 18.10.2026): Wording-/Annex-Link nur nach Pruefung gegen
 	  ^https://api.nexusmutual.io/ipfs/<CID>$ (IPFS_URL), sonst kein Link.
+	- frage (07.12.2026): Antwortlinks nur nach erlaubteAdresse(), sonst kein Link.
 */
 const URL_SINKS = [
 	'web/src/main.js href Identifier(url)',
@@ -44,7 +45,12 @@ const URL_SINKS = [
 	'web/src/main.js href Literal:/',
 	'web/src/nexus-cover.js href Identifier(url)',
 	// Uniswap v3 (21.10.2026): derselbe Wording-Link, nur nach derselben IPFS-Pruefung wie nexus-cover.js
-	'web/src/uniswap-cover.js href Identifier(url)'
+	'web/src/uniswap-cover.js href Identifier(url)',
+	// Fragefenster AI Raccoon (07.12.2026): Link zum Datenschutz (fest) und Links aus der Antwort,
+	// nur nach erlaubteAdresse(): eigener Pfad oder https auf assecura.xyz, github.com/0xthaner, t.me
+	'web/src/frage.js href Literal:/datenschutz#fragefenster',
+	'web/src/frage.js href Literal:/datenschutz#fragefenster',
+	'web/src/frage.js href Identifier(ziel)'
 ];
 
 function walk(node, visit, parent = null) {

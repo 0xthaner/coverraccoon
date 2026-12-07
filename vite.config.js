@@ -8,7 +8,8 @@ export default defineConfig({
 				main: resolve('web/index.html'),
 				guide: resolve('web/guide.html'),
 				privacy: resolve('web/datenschutz.html'),
-				imprint: resolve('web/impressum.html')
+				imprint: resolve('web/impressum.html'),
+				cover: resolve('web/onchain-cover.html')
 			}
 		}
 	}

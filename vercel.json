@@ -46,14 +46,14 @@
     {
       "source": "/",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.web3modal.org; font-src 'self' data:; connect-src 'self' https://api.web3modal.org https://rpc.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org wss://relay.walletconnect.org; frame-src https://verify.walletconnect.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://app.safe.global; upgrade-insecure-requests; report-uri /api/csp-report; report-to csp" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.web3modal.org; font-src 'self' data:; connect-src 'self' https://assecura.xyz https://api.web3modal.org https://rpc.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org wss://relay.walletconnect.org; frame-src https://verify.walletconnect.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://app.safe.global; upgrade-insecure-requests; report-uri /api/csp-report; report-to csp" }
       ]
     },
     {
       "source": "/(.+)",
       "headers": [
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.web3modal.org; font-src 'self' data:; connect-src 'self' https://api.web3modal.org https://rpc.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org wss://relay.walletconnect.org; frame-src https://verify.walletconnect.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; report-uri /api/csp-report; report-to csp" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.web3modal.org; font-src 'self' data:; connect-src 'self' https://assecura.xyz https://api.web3modal.org https://rpc.walletconnect.org https://pulse.walletconnect.org https://verify.walletconnect.org wss://relay.walletconnect.org; frame-src https://verify.walletconnect.org; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; report-uri /api/csp-report; report-to csp" }
       ]
     },
     {
@@ -101,6 +101,7 @@
     { "source": "/guide", "destination": "/guide.html" },
     { "source": "/datenschutz", "destination": "/datenschutz.html" },
     { "source": "/privacy", "destination": "/datenschutz.html" },
+    { "source": "/onchain-cover", "destination": "/onchain-cover.html" },
     { "source": "/impressum", "destination": "/impressum.html" },
     { "source": "/imprint", "destination": "/impressum.html" }
   ]

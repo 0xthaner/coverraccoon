@@ -198,6 +198,7 @@ function applyLanguage(next) {
 	teile('#online-tag', t.online); text('#intro-kicker', t.kicker); teile('#intro-title', t.title); text('#intro-lead', t.lead);
 	text('#guide-link', language === 'de' ? 'Anleitung' : 'Guide');
 	text('#footer-guide-link', language === 'de' ? 'Anleitung' : 'Guide');
+	text('#footer-cover-link', language === 'de' ? 'Was ist ein Cover?' : 'What is cover?');
 	text('#principle-wallet', t.walletUntouched); text('#principle-signature', t.signature); text('#principle-alerts', t.alerts);
 	text('.step', code ? t.linkStep : t.step); text('.panel h2', code ? t.linkTitle : t.connectTitle); text('.panel-copy', code ? t.linkCopy : t.connectCopy);
 	text('#walletconnect', t.connect); text('#injected', t.injected); text('.security span', code ? t.linkSecurity : t.security);
