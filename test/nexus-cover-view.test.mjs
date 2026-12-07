@@ -106,10 +106,17 @@ test('VIEW get quote sends only project inputs, shows premium and annual price, 
 		'Premium (for the offered amount)', '0.009 ETH', 'Annual price', '3.65 %', 'Valid until', 'A quote is not insurance cover']) assert.ok(all.includes(part), `missing: ${part}`);
 	assert.ok(!all.includes('Technical rounding'), 'no rounding row at 0.02 %');
 	assert.ok(!all.includes('above your detected net exposure'), 'no exposure warning within the exposure');
-	assert.equal(view.timers.length, 1);
-	assert.equal(view.timers[0].ms, 60_050);
-	view.advance(60_000);
-	view.timers[0].fn();
+	// Ablauf-Timer plus sekundlicher Countdown der Restzeit.
+	const expiry = view.timers.filter((timer) => timer.ms === 60_050);
+	assert.equal(expiry.length, 1);
+	assert.equal(view.timers.filter((timer) => timer.ms === 1000).length, 1);
+	assert.ok(all.includes('Quote valid for') && all.includes('1:00 min'), 'countdown starts at the remaining time');
+	view.advance(1_000);
+	view.timers.find((timer) => timer.ms === 1000).fn();
+	assert.ok(view.text().includes('0:59 min'), 'countdown ticks down');
+	view.advance(59_000);
+	expiry[0].fn();
+	assert.ok(!view.text().includes('Quote valid for'), 'no countdown once expired');
 	assert.ok(view.text().includes('This quote has expired. Request a new quote.'));
 	assert.ok(!view.text().includes('Indicative live quote from Nexus Mutual.'));
 	assert.equal(view.byClass('cover-quote-stale').length, 1);

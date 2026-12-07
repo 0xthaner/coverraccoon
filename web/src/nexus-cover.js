@@ -22,7 +22,7 @@ const TEXTS = {
 		asset: 'Cover asset', amount: 'Desired cover amount', duration: 'Duration (days)', days: 'days', premium: 'Premium', annual: 'Annual price',
 		capacity: 'Available capacity', maxAmount: 'Maximum (Nexus capacity)', proofOfLoss: 'Proof of loss requirement', grace: 'Grace period',
 		wording: 'General cover wording (Nexus Mutual, Single Protocol Cover)', annex: 'Product annex Aave v3 (designated markets)', terms: 'Terms', noAsset: 'No cover asset can be selected for this position.',
-		conversion: 'Converted with the Aave oracle price', quoteFor: 'Quote', fetched: 'Quoted at', validUntil: 'Valid until',
+		conversion: 'Converted with the Aave oracle price', quoteFor: 'Quote', fetched: 'Quoted at', validUntil: 'Valid until', remaining: 'Quote valid for', minutes: 'min',
 		stale: 'This quote has expired. Request a new quote.', fresh: 'Indicative live quote from Nexus Mutual.',
 		pol: { address: 'Wallet address(es) must be designated when cover is purchased.' },
 		readiness: 'Cover through CoverRaccoon', readinessBlocked: 'Not available yet',
@@ -57,7 +57,7 @@ const TEXTS = {
 		asset: 'Cover-Asset', amount: 'Gewünschte Deckungssumme', duration: 'Laufzeit (Tage)', days: 'Tage', premium: 'Prämie', annual: 'Jahrespreis',
 		capacity: 'Verfügbare Kapazität', maxAmount: 'Höchstens (Nexus-Kapazität)', proofOfLoss: 'Nachweis im Schadensfall', grace: 'Nachfrist',
 		wording: 'Allgemeines Cover-Wording (Nexus Mutual, Single Protocol Cover)', annex: 'Produkt-Anhang Aave v3 (bezeichnete Märkte)', terms: 'Bedingungen', noAsset: 'Für diese Position ist kein Cover-Asset wählbar.',
-		conversion: 'Umgerechnet mit dem Aave-Orakelpreis', quoteFor: 'Quote', fetched: 'Abgerufen um', validUntil: 'Gültig bis',
+		conversion: 'Umgerechnet mit dem Aave-Orakelpreis', quoteFor: 'Quote', fetched: 'Abgerufen um', validUntil: 'Gültig bis', remaining: 'Quote noch gültig', minutes: 'Min.',
 		stale: 'Diese Quote ist abgelaufen. Bitte eine neue Quote abrufen.', fresh: 'Unverbindliche Live-Quote von Nexus Mutual.',
 		pol: { address: 'Beim Abschluss des Covers müssen Wallet-Adresse(n) angegeben werden.' },
 		readiness: 'Abschluss über CoverRaccoon', readinessBlocked: 'Noch nicht möglich',
@@ -135,7 +135,9 @@ export function createCoverPanel({ deploymentKey, post, language = 'en', now = (
 	root.className = 'cover-panel';
 	const state = { phase: 'loading', details: null, asset: null, amount: '', period: 90, quote: null, error: null, errorDetail: null, pending: false };
 
+	let countdownRun = 0;
 	function render() {
+		countdownRun++;
 		root.replaceChildren();
 		el(root, 'h4', 'cover-panel-title', t.provider);
 		if (state.phase === 'loading') { el(root, 'p', 'position-muted', t.loading); return; }
@@ -248,7 +250,23 @@ export function createCoverPanel({ deploymentKey, post, language = 'en', now = (
 		}
 		row(box, t.annual, `${text(quote.annualPricePercent)} %`);
 		row(box, t.fetched, formatTime(quote.quoteFetchedAt, language));
-		row(box, t.validUntil, formatTime(quote.quoteExpiresAt, language));
+		// Restzeit statt nur Uhrzeit: zaehlt jede Sekunde herunter; bei 0 zeichnet der Ablauf-Timer das Panel neu (abgelaufen).
+		const ends = Date.parse(quote.quoteExpiresAt ?? '');
+		if (!stale && Number.isFinite(ends)) {
+			const line = row(box, t.remaining, '', `${t.validUntil} ${formatTime(quote.quoteExpiresAt, language)}`);
+			line.classList.add('cover-countdown');
+			const value = line.querySelector('.figure-value');
+			const run = ++countdownRun;
+			const tick = () => {
+				if (run !== countdownRun) return;
+				const left = Math.max(0, Math.ceil((ends - now()) / 1000));
+				value.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} ${t.minutes}`;
+				if (left > 0) setTimer(tick, 1000);
+			};
+			tick();
+		} else {
+			row(box, t.validUntil, formatTime(quote.quoteExpiresAt, language));
+		}
 		el(box, 'small', 'figure-help', t.quoteOnly);
 	}
 
