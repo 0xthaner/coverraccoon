@@ -200,14 +200,27 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		.map(function (x) {
 			return x.v;
 		});
-	GEMISCHT.slice(0, 4).forEach(function (v) {
-		var b = el('button', 'frage-vorschlag', v);
-		b.type = 'button';
-		b.addEventListener('click', function () {
-			senden(v);
+	/* Im angemeldeten Bereich Fragen zum Dashboard, sonst die allgemeinen. */
+	var DASHBOARD_FRAGEN = ['Was bringt der Agent in Telegram?', 'Was heißt Cover zuordnen?', 'Was ist die Nettoposition?', 'Wie lange gilt die Quote?', 'Was ist der Health Factor?', 'Siehst du meine Positionen?'];
+	var imDashboard = function () {
+		return document.body.classList.contains('dashboard-mode');
+	};
+	var vorschlagsArt = null;
+	function vorschlaegeFuellen() {
+		var art = imDashboard() ? 'dashboard' : 'allgemein';
+		if (art === vorschlagsArt) return;
+		vorschlagsArt = art;
+		vorschlaege.replaceChildren();
+		(art === 'dashboard' ? DASHBOARD_FRAGEN.slice(0, 4) : GEMISCHT.slice(0, 4)).forEach(function (v) {
+			var b = el('button', 'frage-vorschlag', v);
+			b.type = 'button';
+			b.addEventListener('click', function () {
+				senden(v);
+			});
+			vorschlaege.append(b);
 		});
-		vorschlaege.append(b);
-	});
+	}
+	vorschlaegeFuellen();
 	start.append(vorschlaege);
 	verlauf.append(start);
 
@@ -634,6 +647,11 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		return x[1];
 	});
 	var SPRUECHE = ['Hallo! Frag mich zu Covers.'].concat(ANGEBOTE);
+	var SPRUECHE_DASHBOARD = ['Ich erklär dir das Dashboard.', 'Frag mich zur Zuordnung.', 'Ich erklär dir die Quote.', 'Frag mich zum Agenten.'];
+	var spruch = function (nr) {
+		var liste = imDashboard() ? SPRUECHE_DASHBOARD : SPRUECHE;
+		return liste[nr % liste.length];
+	};
 	var WIE_OFT = 6;
 	var ruhe = false;
 	var mal = 0;
@@ -647,7 +665,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		clearTimeout(mausUhr);
 		clearTimeout(sprechUhr);
 		if (zeile.classList.contains('spricht')) return;
-		sprechText.textContent = zeile.classList.contains('geparkt') ? 'Unterhaltung fortsetzen' : SPRUECHE[mausNr++ % SPRUECHE.length];
+		sprechText.textContent = zeile.classList.contains('geparkt') ? 'Unterhaltung fortsetzen' : spruch(mausNr++);
 		zeile.classList.add('spricht');
 	});
 	oeffner.addEventListener('mouseleave', function () {
@@ -667,7 +685,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 			sprechUhr = setTimeout(sprechen, 18000);
 			return;
 		}
-		sprechText.textContent = SPRUECHE[mal++ % SPRUECHE.length];
+		sprechText.textContent = spruch(mal++);
 		zeile.classList.add('spricht');
 		sprechUhr = setTimeout(function () {
 			zeile.classList.remove('spricht');
@@ -703,6 +721,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 		}
 		/* Im angemeldeten Bereich nur die kleine Kugel, unter 1100 px ueber der Navigation; sie poppt dort nicht von selbst auf. */
 		zeile.classList.toggle('klein', document.body.classList.contains('dashboard-mode') && !gross.matches);
+		vorschlaegeFuellen();
 		document.documentElement.classList.toggle('mit-frage', ja);
 		zeile.hidden = !ja;
 		if (!ja) {

@@ -74,8 +74,10 @@ const market = (key, label, state = 'MATCHED') => ({
 const attribution = (entries) => ({ byPosition: new Map(Object.entries(entries).map(([key, state]) => [key, { state, covers: [] }])) });
 
 test('DASH-VIEW the five views and the hash route; anything else falls back to the overview', () => {
-	assert.deepEqual(DASHBOARD_VIEWS, ['overview', 'positions', 'covers', 'agent', 'settings']);
+	assert.deepEqual(DASHBOARD_VIEWS, ['overview', 'positions', 'covers', 'settings']);
 	for (const view of DASHBOARD_VIEWS) assert.equal(viewFromHash(`#${view}`), view);
+	assert.equal(viewFromHash('#agent'), 'settings', 'old agent links land in the settings');
+	for (const hash of ['#__proto__', '#constructor', '#toString']) assert.equal(viewFromHash(hash), 'overview', hash);
 	for (const hash of [undefined, '', '#', '#alerts', '#activity', '#javascript:alert(1)', '#positions/x', 'positions?']) assert.equal(viewFromHash(hash), 'overview', String(hash));
 	const html = read('web/index.html');
 	const links = [...html.matchAll(/<a class="nav-item" href="#([a-z]+)" data-view-link="([a-z]+)"/g)].map((m) => [m[1], m[2]]);
@@ -131,7 +133,7 @@ test('DASH-VIEW summary: counts, attention items and unread markets come only fr
 });
 
 const FORBIDDEN = /verifiziert|verified|versichert|gedeckt|geschützt|abgesichert|insured|covered|protected|guarantee|garantiert|claim eligible|anspruchsberechtigt|Buy|Kaufen|Purchase/i;
-const SHELL_NODES = ['#view-overview', '#positions-table', '#positions-lead', '#covers-expiring', '#covers-past', '#covers-note', '#view-agent', '#notify-details', '#view-settings'];
+const SHELL_NODES = ['#view-overview', '#positions-table', '#positions-lead', '#covers-expiring', '#covers-past', '#covers-note', '#notify-details', '#view-settings'];
 
 async function dashboardPage({ language = 'en', dashboard, positions }) {
 	return loadPage('main.js', { storage: { raccoon_language: language }, routes: {
@@ -160,16 +162,18 @@ test('DASH-VIEW the real page renders overview, table, covers, agent and setting
 		assert.match(text(page, '#covers-expiring'), /Cover #11/);
 		assert.match(text(page, '#covers-past'), /Cover #12/);
 		assert.match(text(page, '#notify-details'), language === 'en' ? /7 days before, expiry day/ : /7 Tage vorher, Ablauftag/);
-		const agent = page.dom.document.querySelector('#agent-action');
-		assert.equal(agent.hidden, false);
-		assert.equal(agent.href, 'https://t.me/Raccoon_Agent_Bot');
+		// Der Agent steht seit 07.12.2026 in den Einstellungen; der Telegram-Knopf dort fuehrt zum Bot.
+		assert.equal(page.dom.document.querySelector('#agent-action'), null);
+		const telegram = page.dom.document.querySelector('#telegram-action');
+		assert.equal(telegram.hidden, false);
+		assert.equal(telegram.href, 'https://t.me/Raccoon_Agent_Bot');
 		for (const selector of SHELL_NODES) {
 			const value = text(page, selector);
 			assert.doesNotMatch(value, /aave-v3-ethereum|deploymentKey|#97|Produkt #|Product #|productId/, `${language} ${selector}: internal identifier`);
 			assert.doesNotMatch(value, FORBIDDEN, `${language} ${selector}: ${value.slice(0, 160)}`);
 		}
 		assert.equal(page.dom.document.querySelector('#view-overview').hidden, false);
-		for (const view of ['positions', 'covers', 'agent', 'settings']) assert.equal(page.dom.document.querySelector(`#view-${view}`).hidden, true, view);
+		for (const view of ['positions', 'covers', 'settings']) assert.equal(page.dom.document.querySelector(`#view-${view}`).hidden, true, view);
 	}
 });
 

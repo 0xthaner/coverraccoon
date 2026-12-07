@@ -255,6 +255,7 @@
       .agent-examples { display: grid; gap: 8px; margin-bottom: 22px; }
       .agent-example { margin: 0; padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 10px; background: rgba(255,255,255,.02); color: var(--silver); font-size: .84rem; }
       .agent-action { display: inline-flex; }
+      .agent-card-settings { margin-top:14px; max-width:none; padding:22px 28px; }
       .agent-safety { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .74rem; line-height: 1.5; }
       .settings-section { max-width: 760px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line-soft); }
       .settings-section:first-of-type { margin-top: 22px; }
@@ -746,7 +747,7 @@
             <a class="nav-item" href="#overview" data-view-link="overview" aria-current="page"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span id="nav-overview">Übersicht</span></a>
             <a class="nav-item" href="#positions" data-view-link="positions"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg><span id="nav-positions">Positionen</span></a>
             <a class="nav-item" href="#covers" data-view-link="covers"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg><span id="nav-covers">Covers</span></a>
-            <a class="nav-item" href="#agent" data-view-link="agent"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span id="nav-agent">Agent</span></a>
+
             <a class="nav-item" href="#settings" data-view-link="settings"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.3 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg><span id="nav-settings">Einstellungen</span></a>
           </nav>
           <div class="dash-main">
@@ -772,7 +773,7 @@
               <div class="overview-split">
                 <section class="dash-block ask-block" aria-labelledby="ask-title">
                   <div class="block-head"><h2 id="ask-title">CoverRaccoon fragen</h2></div>
-                  <a class="ask-card" href="#agent" aria-labelledby="ask-title ask-link"><span class="ask-input" id="ask-placeholder">Frag nach deinen Positionen, Cover-Optionen oder Bedingungen …</span><span class="ask-go" id="ask-link">Zum Agent</span></a>
+                  <a class="ask-card" href="#settings" aria-labelledby="ask-title ask-link"><span class="ask-input" id="ask-placeholder">Frag nach deinen Positionen, Cover-Optionen oder Bedingungen …</span><span class="ask-go" id="ask-link">Zum Agent</span></a>
                 </section>
                 <section class="dash-block" aria-labelledby="activity-title">
                   <div class="block-head"><h2 id="activity-title">Letzte Aktivität</h2></div>
@@ -801,26 +802,6 @@
               <p class="view-note" id="covers-note"></p>
             </section>
 
-            <section class="dash-view" id="view-agent" aria-labelledby="agent-title" hidden>
-              <div class="view-top"><h1 class="view-title" tabindex="-1" data-view-heading id="agent-title">CoverRaccoon</h1></div>
-              <p class="view-lead" id="agent-lead">Frag nach deinen Positionen, Cover-Optionen und Bedingungen.</p>
-              <div class="agent-card">
-                <div class="agent-intro">
-                  <img class="agent-mark" src="/holo-raccoon.svg" alt="" />
-                  <div><p class="agent-where" id="agent-where"></p><span class="channel-state" id="agent-state"></span></div>
-                </div>
-                <p class="agent-examples-title" id="agent-examples-title">Zum Beispiel</p>
-                <div class="agent-examples">
-                  <p class="agent-example" id="agent-example-1"></p>
-                  <p class="agent-example" id="agent-example-2"></p>
-                  <p class="agent-example" id="agent-example-3"></p>
-                </div>
-                <a class="channel-action primary agent-action" id="agent-action" hidden></a>
-                <p class="settings-copy" id="agent-missing"></p>
-                <p class="agent-safety" id="agent-safety"></p>
-              </div>
-            </section>
-
             <section class="dash-view" id="view-settings" aria-labelledby="settings-title" hidden>
               <div class="view-top"><h1 class="view-title" tabindex="-1" data-view-heading id="settings-title">Einstellungen</h1></div>
               <section class="settings-section" aria-labelledby="settings-wallet-title">
@@ -829,18 +810,28 @@
                 <div class="wallet-menu"><span class="wallet-chip" id="dash-wallet"></span><button class="text-action" id="switch-wallet">Wallet wechseln</button><button class="text-action" id="logout">Abmelden</button></div>
               </section>
               <section class="settings-section" aria-labelledby="settings-telegram-title">
-                <h2 id="settings-telegram-title">Telegram</h2>
+                <h2 id="settings-telegram-title">Telegram-Agent</h2>
                 <section class="channel-card" aria-labelledby="telegram-title">
                   <div class="channel-copy">
                     <span class="channel-icon" aria-hidden="true">➤</span>
                     <div>
-                      <h3 id="telegram-title">Telegram-Benachrichtigungen</h3>
+                      <h3 id="telegram-title">CoverRaccoon-Agent in Telegram</h3>
                       <p id="telegram-copy">Erhalte Erinnerungen, ohne laufend das Dashboard prüfen zu müssen.</p>
                       <span class="channel-state" id="telegram-state">Verbindung wird geprüft …</span>
                     </div>
                   </div>
                   <a class="channel-action" id="telegram-action" hidden></a>
                 </section>
+                <div class="agent-card agent-card-settings">
+                  <p class="agent-where" id="agent-where"></p>
+                  <p class="agent-examples-title" id="agent-examples-title">Zum Beispiel</p>
+                  <div class="agent-examples">
+                    <p class="agent-example" id="agent-example-1"></p>
+                    <p class="agent-example" id="agent-example-2"></p>
+                    <p class="agent-example" id="agent-example-3"></p>
+                  </div>
+                  <p class="agent-safety" id="agent-safety"></p>
+                </div>
                 <div class="dash-actions" id="dash-actions"></div>
               </section>
               <section class="settings-section" aria-labelledby="settings-notifications-title">

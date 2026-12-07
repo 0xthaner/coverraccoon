@@ -17,13 +17,15 @@
 	zu. Interne Kennungen (deploymentKey, Produktnummer) erscheinen hier nie.
 */
 
-export const DASHBOARD_VIEWS = Object.freeze(['overview', 'positions', 'covers', 'agent', 'settings']);
+export const DASHBOARD_VIEWS = Object.freeze(['overview', 'positions', 'covers', 'settings']);
+/* Der Agent lebt seit 07.12.2026 in den Einstellungen (Telegram); alte Links auf #agent landen dort. */
+const VIEW_ALIAS = Object.freeze({ agent: 'settings' });
 export const EXPIRING_SOON_DAYS = 30;
 const DAY_MS = 86_400_000;
 
 const TEXTS = {
 	de: {
-		nav: { overview: 'Übersicht', positions: 'Positionen', covers: 'Covers', agent: 'Agent', settings: 'Einstellungen' },
+		nav: { overview: 'Übersicht', positions: 'Positionen', covers: 'Covers', settings: 'Einstellungen' },
 		navLabel: 'Dashboard-Navigation',
 		overviewLead: 'Deine Positionen, Covers und anstehenden Abläufe auf einen Blick.',
 		positionsLabel: 'Erkannte Positionen', uncoveredLabel: 'Ohne aktives Cover', positionsScope: 'Aave v3 · Ethereum',
@@ -36,7 +38,7 @@ const TEXTS = {
 		attentionTelegram: 'Ablauf-Erinnerungen über Telegram sind nicht verbunden.',
 		actionPositions: 'Positionen ansehen', actionCovers: 'Covers ansehen', actionSettings: 'Einstellungen öffnen',
 		previewTitle: 'Positionen', previewLink: 'Alle Positionen ansehen', previewMore: '+ {n} weitere',
-		askTitle: 'CoverRaccoon fragen', askPlaceholder: 'Frag nach deinen Positionen, Cover-Optionen oder Bedingungen …', askLink: 'Zum Agent',
+		askTitle: 'CoverRaccoon-Agent in Telegram', askPlaceholder: 'Er erinnert dich vor Abläufen und beantwortet Fragen zu deinen eigenen Covers.', askLink: 'Einrichten',
 		activityTitle: 'Letzte Aktivität', activityNone: 'Noch keine Aktivität in dieser Sitzung.',
 		activityCovers: 'Covers von Ethereum gelesen', activityPositions: 'Positionen gelesen (Aave v3 · Ethereum)', activityTelegram: 'Telegram-Erinnerungen verbunden',
 		activityTelegramState: 'Status',
@@ -54,20 +56,20 @@ const TEXTS = {
 		coverEnded: 'Abgelaufen', coverReplaced: 'Ersetzt', coverAmount: 'Cover-Betrag', coverEnds: 'Ablauf', coverEndedOn: 'Endete', coverRemaining: 'Verbleibend',
 		daysOne: '1 Tag', daysMany: '{n} Tagen', daysLeftOne: 'noch 1 Tag', daysLeftMany: 'noch {n} Tage', today: 'heute',
 		agentTitle: 'CoverRaccoon', agentLead: 'Frag nach deinen Positionen, Cover-Optionen und Bedingungen.',
-		agentWhere: 'Der Agent antwortet in deinem privaten Telegram-Chat. Dort erinnert er dich auch vor Abläufen.',
+		agentWhere: 'Der Agent kennt deine verbundene Wallet und antwortet in deinem privaten Telegram-Chat. Dort erinnert er dich auch vor Abläufen.',
 		agentLinked: 'Telegram ist mit dieser Wallet verbunden.', agentUnlinked: 'Verbinde Telegram, um mit dem Agent zu sprechen.',
 		agentOpen: 'Agent in Telegram öffnen', agentConnect: 'Telegram verbinden', agentMissing: 'Der Telegram-Link ist gerade nicht verfügbar.',
 		agentExamplesTitle: 'Zum Beispiel', agentExamples: ['Wann läuft mein Aave-Cover ab?', 'Welche meiner Positionen haben kein aktives Cover?', 'Was verlangt Nexus Mutual als Proof of Loss?'],
 		agentSafety: 'Der Agent liest nur. Er fragt nie nach einer Transaktion, einer Freigabe oder deiner Seed Phrase.',
 		settingsTitle: 'Einstellungen', settingsWallet: 'Wallet', settingsWalletCopy: 'Mit dieser Wallet bist du angemeldet.',
-		settingsTelegram: 'Telegram', settingsNotifications: 'Benachrichtigungen', settingsSecurity: 'Sicherheit',
+		settingsTelegram: 'Telegram-Agent', settingsNotifications: 'Benachrichtigungen', settingsSecurity: 'Sicherheit',
 		notifyThresholds: 'Erinnerungen', notifyWeekly: 'Wochenübersicht', notifyOn: 'aktiv', notifyOff: 'aus', notifyExpiryDay: 'Ablauftag', notifyDays: '{n} Tage vorher',
 		notifyUnlinked: 'Erinnerungen gibt es, sobald Telegram verbunden ist.', notifyChange: 'Ändern kannst du sie im Telegram-Chat mit dem Agent.',
 		securityCopy: 'Angemeldet bist du über eine Wallet-Signatur, nicht über eine Transaktion. CoverRaccoon fragt nie nach einer Freigabe oder deiner Seed Phrase.',
 		securitySignOut: '„Abmelden“ beendet die Dashboard-Sitzung und trennt die Wallet-Verbindung in diesem Browser.'
 	},
 	en: {
-		nav: { overview: 'Overview', positions: 'Positions', covers: 'Covers', agent: 'Agent', settings: 'Settings' },
+		nav: { overview: 'Overview', positions: 'Positions', covers: 'Covers', settings: 'Settings' },
 		navLabel: 'Dashboard navigation',
 		overviewLead: 'See your positions, covers and upcoming actions.',
 		positionsLabel: 'Positions detected', uncoveredLabel: 'Without active cover', positionsScope: 'Aave v3 · Ethereum',
@@ -80,7 +82,7 @@ const TEXTS = {
 		attentionTelegram: 'Telegram expiry reminders are not connected.',
 		actionPositions: 'View positions', actionCovers: 'View covers', actionSettings: 'Open settings',
 		previewTitle: 'Positions', previewLink: 'View all positions', previewMore: '+ {n} more',
-		askTitle: 'Ask CoverRaccoon', askPlaceholder: 'Ask about your positions, cover options or terms …', askLink: 'Go to Agent',
+		askTitle: 'CoverRaccoon agent in Telegram', askPlaceholder: 'It reminds you before expiries and answers questions about your own covers.', askLink: 'Set up',
 		activityTitle: 'Recent activity', activityNone: 'No activity in this session yet.',
 		activityCovers: 'Covers read from Ethereum', activityPositions: 'Positions read (Aave v3 · Ethereum)', activityTelegram: 'Telegram reminders connected',
 		activityTelegramState: 'Status',
@@ -98,13 +100,13 @@ const TEXTS = {
 		coverEnded: 'Expired', coverReplaced: 'Replaced', coverAmount: 'Cover amount', coverEnds: 'Expiry', coverEndedOn: 'Ended', coverRemaining: 'Remaining',
 		daysOne: '1 day', daysMany: '{n} days', daysLeftOne: '1 day left', daysLeftMany: '{n} days left', today: 'today',
 		agentTitle: 'CoverRaccoon', agentLead: 'Ask about your positions, cover options and terms.',
-		agentWhere: 'The agent answers in your private Telegram chat. That is also where it reminds you before expiries.',
+		agentWhere: 'The agent knows your connected wallet and answers in your private Telegram chat. That is also where it reminds you before expiries.',
 		agentLinked: 'Telegram is connected to this wallet.', agentUnlinked: 'Connect Telegram to talk to the agent.',
 		agentOpen: 'Open the agent in Telegram', agentConnect: 'Connect Telegram', agentMissing: 'The Telegram link is not available right now.',
 		agentExamplesTitle: 'For example', agentExamples: ['When does my Aave cover expire?', 'Which of my positions have no active cover?', 'What does Nexus Mutual require as proof of loss?'],
 		agentSafety: 'The agent only reads. It never asks for a transaction, an approval or your seed phrase.',
 		settingsTitle: 'Settings', settingsWallet: 'Wallet', settingsWalletCopy: 'You are signed in with this wallet.',
-		settingsTelegram: 'Telegram', settingsNotifications: 'Notifications', settingsSecurity: 'Security',
+		settingsTelegram: 'Telegram agent', settingsNotifications: 'Notifications', settingsSecurity: 'Security',
 		notifyThresholds: 'Reminders', notifyWeekly: 'Weekly summary', notifyOn: 'on', notifyOff: 'off', notifyExpiryDay: 'expiry day', notifyDays: '{n} days before',
 		notifyUnlinked: 'Reminders become available once Telegram is connected.', notifyChange: 'You can change them in the Telegram chat with the agent.',
 		securityCopy: 'You are signed in with a wallet signature, not a transaction. CoverRaccoon never asks for an approval or your seed phrase.',
@@ -118,7 +120,8 @@ const isText = (value) => typeof value === 'string' || (typeof value === 'number
 
 /** Gueltige Ansicht aus dem URL-Fragment, sonst die Uebersicht. */
 export function viewFromHash(hash) {
-	const name = String(hash ?? '').replace(/^#/, '');
+	const raw = String(hash ?? '').replace(/^#/, '');
+	const name = Object.hasOwn(VIEW_ALIAS, raw) ? VIEW_ALIAS[raw] : raw;
 	return DASHBOARD_VIEWS.includes(name) ? name : 'overview';
 }
 
