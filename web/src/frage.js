@@ -224,7 +224,7 @@ const ENDPUNKT = 'https://assecura.xyz/api/frage';
 	} catch (e) {}
 	var hinweis = el('div', 'frage-hinweis');
 	hinweis.append(el('p', 'frage-hinweis-titel', 'Kurz vorweg'));
-	var hinweisText = el('p', '', 'Deine Frage geht ohne Angaben zu deiner Person und ohne deine Wallet an OpenAI, damit die passende Antwort ausgewählt wird. Gespeichert wird sie nicht. Bitte gib hier keine persönlichen Daten und keine Wallet-Adresse ein, und niemals eine Seed Phrase oder einen privaten Schlüssel. AI Raccoon stellt dir nie Fragen. ');
+	var hinweisText = el('p', '', 'Deine Frage geht ohne Angaben zu deiner Person und ohne deine Wallet an OpenAI, damit die passende Antwort ausgewählt wird. Gespeichert wird sie nicht. Bitte gib hier keine persönlichen Daten und keine Wallet-Adresse ein, und niemals eine Seed Phrase oder einen privaten Schlüssel. AI Raccoon stellt dir nie Fragen und fordert dich nie auf, etwas zu überweisen oder eine Transaktion zu signieren. ');
 	var hinweisDs = el('a', '', 'Mehr im Datenschutz');
 	hinweisDs.href = '/datenschutz#fragefenster';
 	hinweisText.append(hinweisDs);
